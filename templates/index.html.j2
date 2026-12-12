@@ -554,5 +554,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.__FSD__ = {{ {"anchors": st.anchors, "times": cfg.update_times, "hw3": est.hw3, "head": head.l, "headp": head.p, "in2027": in2027} | tojson_safe | safe }};</script>
 <script src="/assets/app.js?v={{ version }}" defer></script>
+{% if cfg.cf_beacon %}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cfg.cf_beacon }}"}'></script>{% endif %}
 </body>
 </html>

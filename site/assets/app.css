@@ -464,6 +464,9 @@ main { display: block; }
 .share { display: flex; gap: 8px; flex-wrap: wrap; }
 .share .btn { color: rgba(255,255,255,.85); }
 .ft-note { margin-top: 24px; font-size: 13.5px; line-height: 1.8; color: rgba(255,255,255,.55); max-width: 860px; }
+.ft-contact { margin-top: 14px; font-size: 13.5px; color: rgba(255,255,255,.7); }
+.ft-contact a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 1px; }
+.ft-contact a:hover { border-bottom-color: #fff; }
 .ft-src { margin-top: 18px; }
 .ft-src summary { cursor: pointer; font-size: 13.5px; color: rgba(255,255,255,.7); }
 .ft-src ol { margin-top: 14px; display: grid; gap: 8px; }

@@ -31,6 +31,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,4 +55,5 @@ jobs:
           MIRROR_REPO: ${{ vars.MIRROR_REPO }}
         run: |
           if [ -z "$MIRROR_TOKEN" ] || [ -z "$MIRROR_REPO" ]; then echo "복제 설정 없음 — 건너뜀"; exit 0; fi
-          git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/${MIRROR_REPO}.git" HEAD:main
+          # checkout 이 넣어 둔 원본 저장소 인증 헤더를 비워야 복제용 토큰이 쓰인다
+          git -c http.https://github.com/.extraheader= push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/${MIRROR_REPO}.git" HEAD:main

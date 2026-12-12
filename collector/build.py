@@ -224,6 +224,8 @@ def main() -> None:
     # 날짜별 브리핑 페이지(홈보다 먼저 만들어 최근 목록을 홈에 넘김)
     import briefs
     snaps = briefs.build(ctx, env, SITE)
+    (SITE / "privacy").mkdir(exist_ok=True)
+    (SITE / "privacy" / "index.html").write_text(env.get_template("privacy.html.j2").render(**ctx), encoding="utf-8")
     ctx["briefs_recent"] = list(reversed(snaps))[:6]
     ctx["brief_count"] = len(snaps)
     ctx["briefs_all"] = list(reversed(snaps))
@@ -246,6 +248,7 @@ def main() -> None:
     base = html.escape(cfg["site_url"])
     urls = [f'  <url><loc>{base}/</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
             f'  <url><loc>{base}/brief/</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>']
+    urls.append(f'  <url><loc>{base}/privacy/</loc><priority>0.2</priority></url>')
     urls += [f'  <url><loc>{base}/brief/{b["date"]}/</loc><lastmod>{b["date"]}</lastmod><priority>0.6</priority></url>' for b in snaps]
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

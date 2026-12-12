@@ -1,0 +1,187 @@
+{
+ "date": "2026-12-12",
+ "fresh": true,
+ "title": "국내 심사 단계는 변동 없음. 유럽 표결은 사흘 앞으로",
+ "body": "독일과 프랑스가 12월 15일 EU 표결에서 지지 입장을 밝혔고 스페인은 유보 중이라는 로이터 인용 보도가 나왔습니다. 국내는 12월 7일 재제출 이후 교통안전공단 검토가 진행 중이며, 새로 공개된 결정은 없습니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "Business Upturn (Reuters 인용)",
+   "u": "https://businessupturn.com/technology/europe-split-on-teslas-assisted-driving-as-a-bloc-wide-approval-vote-nears/",
+   "d": "2026-12-11"
+  },
+  {
+   "pub": "SBS",
+   "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008881679",
+   "d": "2026-12-07"
+  }
+ ],
+ "log": [
+  "트래커 공개. 현재 단계는 교통안전공단 기술검토(12월 7일 재제출 이후).",
+  "독일 · 프랑스의 EU 표결 지지와 스페인 유보 보도(12월 11일)를 반영했습니다.",
+  "예상 분포 첫 공개: 가장 유력한 시점 2027년 3분기(30%), 2027년 안 허용 75%."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 자동차안전연구원이 자료를 검토하는 단계입니다. 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "특례 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 30,
+  "in2027": 75,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 18,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 30,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 12,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 13,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": "2026-12-15",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.15 (화)",
+   "kind": "fixed",
+   "kind_label": "확정",
+   "t": "EU 자동차기술위원회(TCMV) 회의",
+   "short": "EU 표결",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "공단 보완자료 검토 의견",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-27",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.27 (일)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "UN R171 02 시리즈 국제 발효",
+   "short": "국제기준 발효",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-03-31",
+   "w": "2027년 1분기",
+   "when": "2027년 1분기",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "특례 심의 착수",
+   "short": null,
+   "path": "A",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Musk: “Tesla Has Superhuman Vision.” The EU Is Expected to Vote on Approving FSD December 15",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPTExDU2gtZUZLQXktcW1aTjBDRGZvclhzSzdZRzVkdkZDVi1ScXRrT0JHZmFZeWVoT3lsZ002Q2hFd013ckNpZUZIVkcxcDVTZGNSZF8yNHFCTEIyd1FNb2hNcmdJelRMV0gyYjlOaDI2eDlDNWVsSWIzVkFuZHVZNFF1bjFOUzg0Qi1xTXRwamNsRzhSTTNLbVNqRUk?oc=5",
+   "src": "Yahoo Finance",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:33"
+  },
+  {
+   "t": "테슬라 FSD 유럽 시장 확대 분수령…자율주행 소프트웨어 공동 승인 여부 촉각",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8wOWtRRExpS3RwSHNZM0RTalo0WlUtYTJBNXFiS0RMYkxLSzcyeFV1czlzR2RQUEllSWRXbGxsLVFPME11WDJIWEp5bmNseHFVd2tTbDQ4OUxleFVqd25pSFJ5Q2dBaWs?oc=5",
+   "src": "제민일보",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "07:15"
+  },
+  {
+   "t": "Survey finds only half of Europeans back Tesla FSD rollout",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQR1p5MDFwYTU5U0w5MFJSbzNJR0JMUm5kd1ZzTDNGZWRUdWxVWWNuSEk2ay1BbTR6cTBaaGRWLVNfdEtxTDVqUHNuRUFvVHdPNlhYNnRfRlRoVDg5dUFVTXc5elg5U2l5UF9oRW4wWlFCVTFRMkV6aElKUHc0dXBERXdLenpHSmNFUGVaTXZPUDlhbkJOSzRyYkZueGU?oc=5",
+   "src": "Automotive World",
+   "key": false,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:20"
+  }
+ ],
+ "news_n": 3
+}

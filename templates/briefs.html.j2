@@ -1,0 +1,30 @@
+{% extends "_layout.html.j2" %}
+{% block title %}날짜별 브리핑 — 중국산 테슬라 FSD 국내 허용 기록 | Daily FSD{% endblock %}
+{% block description %}중국산 모델 3·Y 감독형 FSD 국내 허용을 둘러싼 국토부 심사, 해외 결정, 예상 시점 변화를 날짜별로 기록합니다. 지금까지 {{ briefs|length }}일 기록.{% endblock %}
+{% block path %}/brief/{% endblock %}
+{% block body %}
+<section class="brief-page">
+  <div class="wrap narrow">
+    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><b>날짜별 브리핑</b></nav>
+    <header class="bp-head">
+      <p class="kicker">기록 {{ briefs|length }}일째</p>
+      <h1>날짜별 브리핑</h1>
+      <p class="bp-lede">심사 단계와 예상 시점이 어떻게 움직였는지 하루 한 장씩 남깁니다.</p>
+    </header>
+    <ol class="blist">
+      {% for b in briefs %}
+      <li>
+        <a href="/brief/{{ b.date }}/">
+          <span class="bl-date"><b>{{ b.short }}</b><small>{{ b.label[-2] }}</small></span>
+          <span class="bl-main">
+            <span class="bl-t">{{ b.title }}</span>
+            <span class="bl-meta"><span class="move move-{{ b.move }}">{{ MOVE_LABEL[b.move] }}</span><span>D+{{ b.since.applied }}</span><span>최유력 {{ b.est.head }} {{ b.est.hp }}%</span><span>기사 {{ b.news_n }}건</span></span>
+          </span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

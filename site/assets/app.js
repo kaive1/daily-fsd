@@ -41,10 +41,10 @@
   /* ── 상단 메뉴 ── */
   var nav = $("#nav"), hero = $(".hero");
   var links = $$(".links a");
-  var secs = links.map(function (a) { return $(a.getAttribute("href")); }).filter(Boolean);
+  var secs = links.map(function (a) { var h = a.getAttribute("href"); return h.charAt(0) === "#" ? $(h) : null; }).filter(Boolean);
   var onScroll = function () {
     var y = window.scrollY;
-    nav.classList.toggle("solid", y > (hero ? hero.offsetHeight - nav.offsetHeight - 10 : 10));
+    nav.classList.toggle("solid", !hero || y > hero.offsetHeight - nav.offsetHeight - 10);
     var cur = null;
     secs.forEach(function (s) { if (s.getBoundingClientRect().top - nav.offsetHeight - 40 <= 0) cur = s.id; });
     links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + cur && !a.classList.contains("cta")); });
@@ -244,14 +244,14 @@
   /* ── 공유 ── */
   var toast = $("#toast"), tt;
   var say = function (m) { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("on"); }, 1800); };
-  var url = location.origin + "/";
+  var url = location.href.split("#")[0];
   var copy = function () {
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say("링크를 복사했습니다"); }, function () { say(url); });
     else say(url);
   };
   var sb = $("#shareBtn"), cb = $("#copyBtn");
   if (sb) sb.addEventListener("click", function () {
-    if (navigator.share) navigator.share({ title: "중국산 테슬라 FSD, 한국은 언제? — Daily FSD", url: url }).catch(function () {});
+    if (navigator.share) navigator.share({ title: document.title, url: url }).catch(function () {});
     else copy();
   });
   if (cb) cb.addEventListener("click", copy);

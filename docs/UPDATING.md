@@ -17,7 +17,7 @@
 
 - `analysis_date`, `updated_at`: 오늘 날짜와 시각(KST)
 - `status`: 현재 단계가 바뀌었을 때만
-- `today`: 오늘의 한 줄(`title`)과 2~3문장 본문(`body`), 근거 출처(`srcs`), 예상 변동(`move`: `same` · `earlier` · `later`)
+- `today`: 오늘의 한 줄(`title`)과 2~3문장 본문(`body`), 근거 출처(`srcs`), 예상 변동(`move`: `same` · `earlier` · `later`). `date`를 오늘로 맞추면 그날의 브리핑 페이지(`/brief/YYYY-MM-DD/`) 제목 · 본문이 됩니다. 갱신하지 않은 날은 '단계 유지 · 새 기사 N건'으로 자동 정리됩니다.
 - `paths[].stages[]`: 단계 상태 `done` · `now` · `soon` · `next`, 날짜 `d`, 설명 `n`
 - `factors[]`: 새 쟁점 추가, 해소된 쟁점은 삭제하거나 반대 신호로 옮김. 중요도 `w`는 1~3
 - `timeline.upcoming[]`: 지나간 일정은 결과와 함께 `timeline.past[]`로 옮김

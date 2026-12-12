@@ -93,3 +93,73 @@ def make_og(out: Path, ctx: dict) -> None:
 
     d.text((64, H - 46), f"매일 아침 업데이트 · {ctx['cfg']['site_url'].replace('https://', '')}", font=font("Regular", 19), fill=(120, 123, 130))
     im.save(out, "PNG")
+
+
+def _wrap(d: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont, width: int, max_lines: int = 2) -> list[str]:
+    """공백 기준으로 줄바꿈하고, 넘치면 마지막 줄을 말줄임."""
+    words, lines, cur = text.split(" "), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) <= width:
+            cur = t
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        last = lines[-1]
+        while last and d.textlength(last + "…", font=f) > width:
+            last = last[:-1]
+        lines[-1] = last.rstrip() + "…"
+    return lines
+
+
+def make_brief_og(out: Path, b: dict, cfg: dict) -> None:
+    """날짜별 브리핑 미리보기: 날짜 · 그날 제목 · 단계 · D+."""
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+    # 오른쪽 위 은은한 차선
+    vx, vy = 1010, 120
+    for x2 in (760, 1260):
+        d.line([(vx, vy), (x2, H)], fill=(34, 37, 42), width=2)
+    for x2 in (930, 1090):
+        steps = 16
+        for i in range(0, steps, 2):
+            t0, t1 = i / steps, (i + 1) / steps
+            d.line([(vx + (x2 - vx) * t0, vy + (H - vy) * t0), (vx + (x2 - vx) * t1, vy + (H - vy) * t1)], fill=(48, 52, 60), width=3)
+    fade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fade)
+    for x in range(W):
+        a = 255 if x < 620 else max(0, int(255 * (1 - (x - 620) / 320)))
+        fd.line([(x, 0), (x, H)], fill=BG + (a,))
+    im.paste(fade, (0, 0), fade)
+    d = ImageDraw.Draw(im)
+
+    m = 64
+    d.polygon([(m + 11, 64), (m + 22, 88), (m + 17, 88), (m + 11, 75), (m + 5, 88), (m, 88)], fill=WHITE)
+    d.rounded_rectangle([m + 9.6, 80, m + 12.4, 88], radius=1.4, fill=RED)
+    d.text((m + 34, 64), "D A I L Y   F S D", font=font("Bold", 20), fill=WHITE)
+
+    d.text((64, 140), f"{b['label']} 브리핑", font=font("SemiBold", 30), fill=(255, 90, 110))
+    f = font("ExtraBold", 58)
+    y = 192
+    for line in _wrap(d, b["title"], f, 1060, 2):
+        d.text((64, y), line, font=f, fill=WHITE)
+        y += 76
+
+    y = 410
+    cells = [(f"D+{b['since']['applied']}", "특례 신청 이후"), (b["status"]["stage"], "현재 단계")]
+    x = 64
+    for i, (big, cap) in enumerate(cells):
+        fb = font("Bold", 40)
+        d.text((x, y), big, font=fb, fill=WHITE)
+        d.text((x, y + 54), cap, font=font("Regular", 20), fill=DIM)
+        x += max(d.textlength(big, font=fb), d.textlength(cap, font=font("Regular", 20))) + 56
+        if i < len(cells) - 1:
+            d.line([(x - 28, y + 6), (x - 28, y + 78)], fill=LINE, width=2)
+
+    d.text((64, H - 52), f"중국산 테슬라 FSD 매일 트래커 · {cfg['site_url'].replace('https://', '')}", font=font("Regular", 19), fill=(120, 123, 130))
+    im.save(out, "PNG")

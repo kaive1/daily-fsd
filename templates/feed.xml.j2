@@ -7,13 +7,13 @@
   <description>국토부 특례 심사 단계, 해외 결정, 예상 시점 변화를 매일 정리합니다.</description>
   <language>ko-kr</language>
   <lastBuildDate>{{ now.strftime('%a, %d %b %Y %H:%M:%S +0900') }}</lastBuildDate>
-  {% for c in st.changelog[:30] %}
+  {% for b in briefs_all[:30] %}
   <item>
-    <title>{{ fmt_day(c.d) }} · {{ MOVE_LABEL[c.move] }}</title>
-    <link>{{ cfg.site_url }}/#today</link>
-    <guid isPermaLink="false">daily-fsd-{{ c.d }}</guid>
-    <pubDate>{{ c.d | rfc822 }}</pubDate>
-    <description>{% for x in c['items'] %}{{ x }} {% endfor %}</description>
+    <title>{{ b.label }} · {{ b.title }}</title>
+    <link>{{ cfg.site_url }}/brief/{{ b.date }}/</link>
+    <guid isPermaLink="true">{{ cfg.site_url }}/brief/{{ b.date }}/</guid>
+    <pubDate>{{ b.date | rfc822 }}</pubDate>
+    <description>{{ b.body }}{% for x in b.log %} {{ x }}{% endfor %}</description>
   </item>
   {% endfor %}
 </channel>

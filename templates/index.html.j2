@@ -49,6 +49,7 @@
       <a href="#eu">EU 표결</a>
       <a href="#mycar">내 차</a>
       <a href="#news">뉴스</a>
+      <a href="/brief/">기록</a>
       <a href="#verdict" class="cta">전망</a>
     </nav>
   </div>
@@ -125,9 +126,10 @@
           <div class="bdate"><b>{{ fmt_day(st.today.date).split(' ')[0] }}</b><span>{{ fmt_day(st.today.date).split(' ')[1] }}</span></div>
           <span class="move move-{{ st.today.move }}">{{ MOVE_LABEL[st.today.move] }}</span>
         </div>
-        <h3>{{ st.today.title }}</h3>
+        <h3><a href="/brief/{{ today.isoformat() }}/">{{ st.today.title }}</a></h3>
         <p>{{ st.today.body }}</p>
         {{ srcs(st.today.srcs) }}
+        <a class="brief-link" href="/brief/{{ today.isoformat() }}/">오늘 브리핑 페이지로 보기 · 공유용 →</a>
         <div class="brief-now">
           <div><span>현재 단계</span><b>{{ st.status.stage }}</b></div>
           <div><span>새 기사(24시간)</span><b>{{ news_new24 }}건</b></div>
@@ -141,16 +143,13 @@
           <small>뉴스는 하루 4번({{ cfg.update_times|join(' · ') }}) 자동 수집, 단계 · 쟁점 · 전망 분석은 매일 아침 갱신</small>
         </div>
         <div class="card log">
-          <h4>업데이트 기록</h4>
-          <ol>
-            {% for c in st.changelog[:5] %}
-            <li>
-              <div class="log-h"><b>{{ fmt_day(c.d) }}</b><span class="move move-{{ c.move }}">{{ MOVE_LABEL[c.move] }}</span></div>
-              <ul>{% for x in c['items'] %}<li>{{ x }}</li>{% endfor %}</ul>
-            </li>
+          <h4>최근 브리핑</h4>
+          <ol class="rb">
+            {% for b in briefs_recent[:5] %}
+            <li><a href="/brief/{{ b.date }}/"><span class="rb-d">{{ b.short }} <small>{{ b.label[-2] }}</small></span><span class="rb-t">{{ b.title }}</span><span class="move move-{{ b.move }}">{{ MOVE_LABEL[b.move] }}</span></a></li>
             {% endfor %}
           </ol>
-          <a class="rss" href="/feed.xml">RSS로 받아보기</a>
+          <div class="log-foot"><a href="/brief/">날짜별 브리핑 전체 {{ brief_count }}일 보기 →</a><a class="rss" href="/feed.xml">RSS</a></div>
         </div>
       </aside>
     </div>

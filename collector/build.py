@@ -220,6 +220,14 @@ def main() -> None:
     env.filters["tojson_safe"] = lambda v: json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
 
     (SITE / "data").mkdir(parents=True, exist_ok=True)
+
+    # 날짜별 브리핑 페이지(홈보다 먼저 만들어 최근 목록을 홈에 넘김)
+    import briefs
+    snaps = briefs.build(ctx, env, SITE)
+    ctx["briefs_recent"] = list(reversed(snaps))[:6]
+    ctx["brief_count"] = len(snaps)
+    ctx["briefs_all"] = list(reversed(snaps))
+
     (SITE / "index.html").write_text(env.get_template("index.html.j2").render(**ctx), encoding="utf-8")
 
     # 화면 스크립트용 데이터
@@ -235,11 +243,13 @@ def main() -> None:
 
     # RSS · 사이트맵
     (SITE / "feed.xml").write_text(env.get_template("feed.xml.j2").render(**ctx), encoding="utf-8")
+    base = html.escape(cfg["site_url"])
+    urls = [f'  <url><loc>{base}/</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
+            f'  <url><loc>{base}/brief/</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>']
+    urls += [f'  <url><loc>{base}/brief/{b["date"]}/</loc><lastmod>{b["date"]}</lastmod><priority>0.6</priority></url>' for b in snaps]
     (SITE / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{html.escape(cfg["site_url"])}/</loc><lastmod>{today.isoformat()}</lastmod>'
-        '<changefreq>daily</changefreq><priority>1.0</priority></url>\n</urlset>\n', encoding="utf-8")
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
 
     try:
         from og import make_og
@@ -247,7 +257,7 @@ def main() -> None:
     except Exception as e:  # OG 이미지는 실패해도 사이트는 배포
         print(f"og skip: {e}", file=sys.stderr)
 
-    print(f"built {today} · 뉴스 {len(items)}건 · 기록 {len(hist)}일")
+    print(f"built {today} · 뉴스 {len(items)}건 · 기록 {len(hist)}일 · 브리핑 {len(snaps)}건")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,98 @@
+{% extends "_layout.html.j2" %}
+{% block title %}{{ b.label }} 중국산 테슬라 FSD 브리핑 — {{ b.title }} | Daily FSD{% endblock %}
+{% block description %}{{ b.label }} 중국산 모델 3·Y 감독형 FSD 국내 허용 현황. {{ b.body[:110] }}{% endblock %}
+{% block path %}/brief/{{ b.date }}/{% endblock %}
+{% block og %}{{ cfg.site_url }}/brief/{{ b.date }}/og.png{% endblock %}
+{% block ld %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "NewsArticle", "headline": b.label ~ " 중국산 테슬라 FSD 브리핑 — " ~ b.title, "datePublished": b.date, "dateModified": (now.isoformat() if b.is_today else b.date), "inLanguage": "ko-KR", "description": b.body, "mainEntityOfPage": cfg.site_url ~ "/brief/" ~ b.date ~ "/", "publisher": {"@type": "Organization", "name": "Daily FSD"}} | tojson_safe | safe }}</script>{% endblock %}
+{% block body %}
+<article class="brief-page">
+  <div class="wrap narrow">
+    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><a href="/brief/">날짜별 브리핑</a><span>›</span><b>{{ b.date | replace('-', '.') }}</b></nav>
+
+    <header class="bp-head">
+      <p class="kicker">{{ b.label }} 브리핑{% if b.is_today %} · <span class="live-txt">오늘</span>{% endif %}</p>
+      <h1>{{ b.title }}</h1>
+      <div class="bp-chips">
+        <span class="move move-{{ b.move }}">{{ MOVE_LABEL[b.move] }}</span>
+        {% if not b.fresh %}<span class="chip chip-next">자동 정리</span>{% endif %}
+      </div>
+    </header>
+
+    <dl class="bp-stats">
+      <div><dt>특례 신청 이후</dt><dd>D+{{ b.since.applied }}</dd></div>
+      <div><dt>현재 단계</dt><dd>{{ b.status.stage }}</dd></div>
+      <div><dt>가장 유력한 시점</dt><dd>{{ b.est.head }} <small>{{ b.est.hp }}%</small></dd></div>
+      <div><dt>전날 대비</dt><dd>{% if not b.delta %}—{% elif b.delta.head_changed or b.delta.in2027 or b.delta.hp %}{% if b.delta.in2027 > 0 %}2027년 안 +{{ b.delta.in2027 }}%p{% elif b.delta.in2027 < 0 %}2027년 안 {{ b.delta.in2027 }}%p{% else %}구간 변경{% endif %}{% else %}변동 없음{% endif %}</dd></div>
+    </dl>
+
+    <section class="bp-sec">
+      <p class="bp-body">{{ b.body }}</p>
+      {% if b.srcs %}<span class="src">{% for s in b.srcs %}<a href="{{ s.u }}" target="_blank" rel="noopener nofollow">{{ s.pub }}{% if s.d %} {{ short_day(s.d) }}{% endif %}</a>{% endfor %}</span>{% endif %}
+      {% if b.log %}
+      <ul class="bp-log">{% for x in b.log %}<li>{{ x }}</li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+
+    <section class="bp-sec">
+      <h2>국토부 특례 심사 진행</h2>
+      <ol class="bp-track">
+        {% for s in b.stages %}<li class="t-{{ s.s }}"><span class="seg"></span><span class="lbl">{{ s.t }}</span></li>{% endfor %}
+      </ol>
+    </section>
+
+    <section class="bp-sec">
+      <h2>예상 시점 분포 <small>{{ b.label }} 기준</small></h2>
+      {% set pmax = b.est.buckets | map(attribute="p") | max %}
+      <ul class="bp-dist">
+        {% for x in b.est.buckets %}
+        <li class="{{ 'on' if x.k == b.est.headline else '' }}"><span class="l">{{ x.l }}</span><span class="bar"><i style="width: {{ (x.p / pmax * 100)|round(1) }}%"></i></span><b>{{ x.p }}%</b></li>
+        {% endfor %}
+      </ul>
+      <p class="fine">2027년 안 허용 {{ b.est.in2027 }}% · 공식 수치가 아닌 추정입니다. <a href="/#verdict">근거 보기</a></p>
+    </section>
+
+    {% if b.upcoming %}
+    <section class="bp-sec">
+      <h2>다가오는 일정</h2>
+      <ul class="bp-up">
+        {% for u in b.upcoming %}
+        <li class="{{ 'hl' if u.hl else '' }}">
+          <span class="when">{{ u.when }}{% if u.kind != 'est' and u.dday is not none and u.dday >= 0 %} <em>{% if u.dday == 0 %}D-DAY{% else %}D-{{ u.dday }}{% endif %}</em>{% endif %}</span>
+          <span class="kd kd-{{ u.kind }}">{{ u.kind_label }}</span>
+          <span class="t">{{ u.t }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="bp-sec">
+      <h2>이날의 기사 <small>{{ b.news_n }}건</small></h2>
+      {% if b.news %}
+      <ul class="nlist bp-news">
+        {% for n in b.news %}
+        <li class="ni" data-r="{{ n.region }}">
+          <time>{{ n.hm }}</time>
+          <a href="{{ n.u }}" target="_blank" rel="noopener nofollow">{% if n.key %}<b class="keymark">주요</b>{% endif %}<span class="nt">{{ n.t }}</span></a>
+          <span class="nsrc">{{ n.src }}</span>
+          <span class="nreg r-{{ n.region }}">{{ n.rl }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="bp-empty">이날 수집된 관련 기사가 없습니다.</p>
+      {% endif %}
+    </section>
+
+    <nav class="bp-pn" aria-label="다른 날짜">
+      {% if b.prev %}<a class="pn prev" href="/brief/{{ b.prev }}/"><span>이전 브리핑</span><b>{{ b.prev | replace('-', '.') }}</b></a>{% else %}<span></span>{% endif %}
+      {% if b.next %}<a class="pn next" href="/brief/{{ b.next }}/"><span>다음 브리핑</span><b>{{ b.next | replace('-', '.') }}</b></a>{% endif %}
+    </nav>
+
+    <a class="bp-cta" href="/">
+      <span><b>실시간 트래커 보기</b><small>경로별 단계 · 쟁점 · EU 표결 계산기 · 내 차 확인</small></span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</article>
+{% endblock %}

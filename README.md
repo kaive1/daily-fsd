@@ -7,7 +7,7 @@
 **중국산 테슬라 FSD, 한국은 언제?**
 상하이산 모델 3 · 모델 Y의 감독형 FSD 국내 허용을 매일 추적하는 오픈소스 트래커
 
-[daily-fsd.pages.dev](https://daily-fsd.pages.dev) · [RSS](https://daily-fsd.pages.dev/feed.xml)
+[teslawhen.com](https://teslawhen.com) · [RSS](https://teslawhen.com/feed.xml)
 
 </div>
 

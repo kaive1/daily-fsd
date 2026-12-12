@@ -81,6 +81,9 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .live { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(227,25,55,.7); animation: pulse 2s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(227,25,55,.6); } 70% { box-shadow: 0 0 0 10px rgba(227,25,55,0); } 100% { box-shadow: 0 0 0 0 rgba(227,25,55,0); } }
 .hero h1 { margin-top: 18px; font-size: clamp(40px, 6.6vw, 80px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.08; }
+.hero h1 .h-silver, .hero h1 .h-red { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding-bottom: .04em; }
+.hero h1 .h-silver { background-image: linear-gradient(180deg, #ffffff 0%, #c9ccd2 55%, #8e939b 100%); }
+.hero h1 .h-red { background-image: linear-gradient(180deg, #ff5a6b 0%, #e31937 100%); }
 .lede { margin-top: 20px; max-width: 560px; font-size: clamp(15px, 1.6vw, 18px); color: rgba(255,255,255,.72); line-height: 1.65; }
 .status-pill { margin-top: 28px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; background: rgba(227,25,55,.12); box-shadow: inset 0 0 0 1px rgba(227,25,55,.4); font-size: 14px; color: rgba(255,255,255,.86); }
 .status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 2s infinite; }
@@ -732,6 +735,7 @@ main { display: block; }
 
 /* 아주 좁은 폰: 앱 설치는 아이콘만, 더 좁으면 전망 버튼을 메뉴 줄로 */
 @media (max-width: 359px) {
+  .hero h1 { font-size: 36px; }
   .nav-app { padding: 0; width: 32px; justify-content: center; font-size: 0; gap: 0; }
   .nav-app svg { width: 16px; height: 16px; }
 }

@@ -1,0 +1,560 @@
+{%- macro srcs(ids) -%}
+{%- if ids -%}<span class="src">{%- for i in ids -%}{%- set s = srcmap.get(i) -%}{%- if s -%}<a href="{{ s.u }}" target="_blank" rel="noopener nofollow">{{ s.pub }}{% if s.d %} {{ short_day(s.d) }}{% endif %}</a>{%- endif -%}{%- endfor -%}</span>{%- endif -%}
+{%- endmacro -%}
+{%- macro pathtag(code) -%}<span class="ptag ptag-{{ code|lower }}">{{ code }} · {{ PATH_LABEL[code] }}</span>{%- endmacro -%}
+{%- macro weight(w) -%}<span class="wt" aria-label="중요도 {{ w }}/3">{% for i in range(3) %}<i class="{{ 'on' if i < w else '' }}"></i>{% endfor %}</span>{%- endmacro -%}
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중국산 테슬라 FSD 한국 언제? — Daily FSD 국내 허용 트래커</title>
+<meta name="description" content="상하이산 모델 3·모델 Y의 감독형 FSD 국내 허용을 매일 추적합니다. 국토부 기술특례 심사 단계(현재: {{ st.status.stage }}), 특례 신청 D+{{ since.applied }}, EU 표결·국제기준 일정, 쟁점과 예상 시점까지.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="{{ cfg.site_url }}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daily FSD">
+<meta property="og:title" content="중국산 테슬라 FSD, 한국은 언제? — Daily FSD">
+<meta property="og:description" content="{{ st.status.label }} · 특례 신청 D+{{ since.applied }}{% if next_event %} · {{ next_event.short or next_event.t }} D-{{ next_event.dday }}{% endif %}. 매일 아침 업데이트.">
+<meta property="og:url" content="{{ cfg.site_url }}/">
+<meta property="og:image" content="{{ cfg.site_url }}/og.png?v={{ today.isoformat() }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Daily FSD 업데이트" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/app.css?v={{ version }}">
+<script type="application/ld+json">{{ ld | safe }}</script>
+</head>
+<body>
+<a class="skip" href="#today">본문 바로가기</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Daily FSD 처음으로">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L27 28 H21.5 L16 15.5 L10.5 28 H5 Z" fill="currentColor"/><rect x="14.6" y="20" width="2.8" height="8" rx="1.4" fill="#e31937"/></svg>
+      <span class="word">DAILY FSD</span>
+    </a>
+    <a class="nav-cta" href="#verdict">전망 보기</a>
+    <nav class="links" aria-label="섹션">
+      <a href="#today">오늘</a>
+      <a href="#paths">경로</a>
+      <a href="#factors">쟁점</a>
+      <a href="#schedule">일정</a>
+      <a href="#eu">EU 표결</a>
+      <a href="#mycar">내 차</a>
+      <a href="#news">뉴스</a>
+      <a href="#verdict" class="cta">전망</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ───────────── HERO ───────────── -->
+<section class="hero" id="top">
+  <svg class="road" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0c0e"/><stop offset=".55" stop-color="#121418"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
+      <radialGradient id="g-glow" cx="1100" cy="330" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3e6ae1" stop-opacity=".28"/><stop offset="1" stop-color="#3e6ae1" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g-path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8fff" stop-opacity="0"/><stop offset=".5" stop-color="#6d8fff" stop-opacity=".18"/><stop offset="1" stop-color="#6d8fff" stop-opacity=".42"/></linearGradient>
+      <filter id="f-soft" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+      <linearGradient id="g-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0c0e"/><stop offset=".45" stop-color="#0b0c0e" stop-opacity=".85"/><stop offset=".8" stop-color="#0b0c0e" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1440" height="820" fill="url(#g-sky)"/>
+    <rect width="1440" height="820" fill="url(#g-glow)"/>
+    <g class="road-lines" stroke-linecap="round">
+      <path d="M1100 330 L600 820" stroke="#24272d" stroke-width="2"/>
+      <path d="M1100 330 L1600 820" stroke="#24272d" stroke-width="2"/>
+      <path class="dash" d="M1100 330 L930 820" stroke="#363a42" stroke-width="3" stroke-dasharray="26 34"/>
+      <path class="dash" d="M1100 330 L1270 820" stroke="#363a42" stroke-width="3" stroke-dasharray="26 34"/>
+      <path d="M1100 330 L1068 820 L1132 820 Z" fill="url(#g-path)" stroke="none" filter="url(#f-soft)"/>
+      <path d="M1100 330 L1100 820" stroke="url(#g-path)" stroke-width="2" opacity=".9"/>
+      <path class="horizon" d="M0 330 H1440" stroke="#1a1d22" stroke-width="1"/>
+    </g>
+    <rect width="1440" height="820" fill="url(#g-fade)"/>
+  </svg>
+
+  <div class="wrap hero-in">
+    <p class="eyebrow"><span class="live" aria-hidden="true"></span>매일 아침 업데이트 · {{ updated_label }} 기준</p>
+    <h1>중국산 테슬라 FSD,<br>한국은 언제?</h1>
+    <p class="lede">상하이에서 만든 모델 3 · 모델 Y의 감독형 FSD가 국내에서 언제 허용될지, 국토부 심사 단계와 해외 결정, 관련 법령까지 매일 추적합니다.</p>
+
+    <div class="status-pill"><span class="dot" aria-hidden="true"></span><b>{{ st.status.label }}</b><span class="sep">·</span><span>{{ st.status.stage }}</span></div>
+
+    <dl class="stats">
+      <div class="stat"><dt>특례 신청 이후</dt><dd><span class="num" data-since="{{ st.anchors.applied }}">D+{{ since.applied }}</span></dd></div>
+      <div class="stat"><dt>보완자료 재제출 이후</dt><dd><span class="num" data-since="{{ st.anchors.resubmitted }}">D+{{ since.resubmitted }}</span></dd></div>
+      <div class="stat"><dt>FSD를 못 쓰는 중국산 3 · Y</dt><dd><span class="num">{{ st.fleet.china_made_3y|comma }}<small>대</small></span></dd></div>
+      {% if next_event %}
+      <div class="stat stat-next"><dt>{{ next_event.short or next_event.t }} · {{ fmt_day(next_event.d) }}</dt><dd><span class="num" data-until="{{ next_event.d }}">{% if next_event.dday == 0 %}D-DAY{% else %}D-{{ next_event.dday }}{% endif %}</span></dd></div>
+      {% endif %}
+    </dl>
+
+    {% set pa = st.paths[0] %}
+    <div class="track" aria-label="경로 A 진행 {{ pa.done }}/{{ pa.total }}단계">
+      <div class="track-head"><span>국토부 특례 심사 진행</span><b>{{ pa.done }} / {{ pa.total }} 단계 완료</b></div>
+      <ol class="track-bar">
+        {% for s in pa.stages %}<li class="t-{{ s.s }}"><span class="seg"></span><span class="lbl">{{ s.t }}</span></li>{% endfor %}
+      </ol>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#verdict">가장 유력한 시점 보기
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="#today">오늘 바뀐 것</a>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ───────────── TODAY ───────────── -->
+<section class="sec" id="today">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">01 · 오늘</p>
+      <h2>오늘의 브리핑</h2>
+    </div>
+    <div class="brief">
+      <article class="brief-main card">
+        <div class="brief-top">
+          <div class="bdate"><b>{{ fmt_day(st.today.date).split(' ')[0] }}</b><span>{{ fmt_day(st.today.date).split(' ')[1] }}</span></div>
+          <span class="move move-{{ st.today.move }}">{{ MOVE_LABEL[st.today.move] }}</span>
+        </div>
+        <h3>{{ st.today.title }}</h3>
+        <p>{{ st.today.body }}</p>
+        {{ srcs(st.today.srcs) }}
+        <div class="brief-now">
+          <div><span>현재 단계</span><b>{{ st.status.stage }}</b></div>
+          <div><span>새 기사(24시간)</span><b>{{ news_new24 }}건</b></div>
+          <div><span>쟁점 저울</span><b>청 {{ balance.pos }} : 적 {{ balance.neg }}</b></div>
+        </div>
+      </article>
+      <aside class="brief-side">
+        <div class="card next-up">
+          <span class="lab">다음 자동 업데이트까지</span>
+          <b id="nextUpdate" class="mono">--:--:--</b>
+          <small>뉴스는 하루 4번({{ cfg.update_times|join(' · ') }}) 자동 수집, 단계 · 쟁점 · 전망 분석은 매일 아침 갱신</small>
+        </div>
+        <div class="card log">
+          <h4>업데이트 기록</h4>
+          <ol>
+            {% for c in st.changelog[:5] %}
+            <li>
+              <div class="log-h"><b>{{ fmt_day(c.d) }}</b><span class="move move-{{ c.move }}">{{ MOVE_LABEL[c.move] }}</span></div>
+              <ul>{% for x in c['items'] %}<li>{{ x }}</li>{% endfor %}</ul>
+            </li>
+            {% endfor %}
+          </ol>
+          <a class="rss" href="/feed.xml">RSS로 받아보기</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PATHS ───────────── -->
+<section class="sec sec-alt" id="paths">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">02 · 경로</p>
+      <h2>FSD가 열릴 수 있는 네 갈래 길</h2>
+      <p class="sec-sub">중국산 차는 국내 안전기준을 그대로 따라야 합니다. 그 기준을 넘는 방법은 지금 이 네 가지뿐입니다.</p>
+    </div>
+
+    <div class="ptiles" role="tablist" aria-label="경로 선택">
+      {% for p in st.paths %}
+      <button class="ptile{{ ' is-on' if loop.first else '' }}" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="panel-{{ p.id }}" id="tab-{{ p.id }}" data-path="{{ p.id }}">
+        <span class="pt-top"><span class="pcode pcode-{{ p.code|lower }}">{{ p.code }}</span><span class="pt-role">{{ p.role }}</span></span>
+        <span class="pt-name">{{ p.name }}</span>
+        <span class="pt-state">{{ p.state }}</span>
+        <span class="pt-bar"><i style="width: {{ (p.done / p.total * 100)|round(0) }}%"></i></span>
+        <span class="pt-meta"><span>{{ p.done }}/{{ p.total }} 단계</span><span class="pt-out o-{{ p.outlook }}">{{ p.outlook }}</span></span>
+      </button>
+      {% endfor %}
+    </div>
+
+    {% for p in st.paths %}
+    <article class="ppanel card{{ ' is-on' if loop.first else '' }}" id="panel-{{ p.id }}" role="tabpanel" aria-labelledby="tab-{{ p.id }}">
+      <div class="pp-info">
+        <div class="pp-head">
+          <span class="pcode pcode-{{ p.code|lower }} big">{{ p.code }}</span>
+          <div>
+            <h3>{{ p.name }}</h3>
+            <p class="pp-sub">{{ p.sub }}</p>
+          </div>
+        </div>
+        <p class="pp-sum">{{ p.summary }}</p>
+        <dl class="pp-facts">
+          <div><dt>현재</dt><dd>{{ p.state }}</dd></div>
+          <div><dt>전망</dt><dd>{{ p.eta }}</dd></div>
+          <div><dt>성격</dt><dd>{{ p.role }}</dd></div>
+        </dl>
+        <div class="pp-next">
+          <span class="lab">다음 관전 포인트</span>
+          <p>{{ p.next }}</p>
+        </div>
+        {% set pf = (pos + neg) | selectattr("path", "equalto", p.code) | list %}
+        {% if pf %}
+        <div class="pp-issues">
+          <span class="lab">이 경로의 쟁점</span>
+          <ul>
+            {% for f in pf %}<li class="iss iss-{{ f.side }}"><span class="ico" aria-hidden="true">{{ '+' if f.side == 'pos' else '−' }}</span>{{ f.title }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+      <ol class="steps">
+        {% for s in p.stages %}
+        <li class="step s-{{ s.s }}">
+          <span class="node" aria-hidden="true"></span>
+          <div class="step-b">
+            <div class="step-h">
+              <b>{{ s.t }}</b>
+              {% if s.s == 'now' %}<span class="chip chip-now">진행 중</span>{% elif s.s == 'soon' %}<span class="chip chip-soon">예정</span>{% elif s.s == 'done' %}<span class="chip chip-done">완료</span>{% else %}<span class="chip chip-next">대기</span>{% endif %}
+              {% if s.when %}<time>{{ s.when }}</time>{% endif %}
+            </div>
+            <p>{{ s.n }}</p>
+            {{ srcs(s.srcs) }}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ───────────── FACTORS ───────────── -->
+<section class="sec" id="factors">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">03 · 쟁점</p>
+      <h2>승인을 가를 쟁점</h2>
+      <p class="sec-sub">허용 쪽으로 미는 청신호와 막는 적신호를 중요도(●)로 나눠 매일 다시 매깁니다.</p>
+    </div>
+
+    <div class="scale card">
+      <div class="scale-lab"><span>청신호 <b>{{ balance.pos }}</b></span><span class="scale-verdict">{% if balance.pos_pct >= 58 %}허용 쪽으로 기울어 있음{% elif balance.pos_pct <= 42 %}지연 쪽으로 기울어 있음{% else %}팽팽함{% endif %}</span><span>적신호 <b>{{ balance.neg }}</b></span></div>
+      <div class="scale-bar" role="img" aria-label="청신호 {{ balance.pos }}, 적신호 {{ balance.neg }}"><i class="p" style="width: {{ balance.pos_pct }}%"></i><i class="n" style="width: {{ 100 - balance.pos_pct }}%"></i><span class="mid"></span></div>
+    </div>
+
+    <div class="fswitch" role="tablist" aria-label="쟁점 보기">
+      <button type="button" class="is-on" data-f="pos"><span class="ico">+</span>청신호 {{ pos|length }}</button>
+      <button type="button" data-f="neg"><span class="ico">−</span>적신호 {{ neg|length }}</button>
+    </div>
+    <div class="fgrid show-pos" id="fgrid">
+      <div class="fcol fcol-pos">
+        <h3 class="fcol-h pos"><span class="ico">+</span>청신호 <small>{{ pos|length }}</small></h3>
+        {% for f in pos %}
+        <article class="fcard pos">
+          <div class="fc-top">{{ weight(f.w) }}{{ pathtag(f.path) }}</div>
+          <h4>{{ f.title }}</h4>
+          <p>{{ f.body }}</p>
+          {{ srcs(f.srcs) }}
+        </article>
+        {% endfor %}
+      </div>
+      <div class="fcol fcol-neg">
+        <h3 class="fcol-h neg"><span class="ico">−</span>적신호 <small>{{ neg|length }}</small></h3>
+        {% for f in neg %}
+        <article class="fcard neg">
+          <div class="fc-top">{{ weight(f.w) }}{{ pathtag(f.path) }}</div>
+          <h4>{{ f.title }}</h4>
+          <p>{{ f.body }}</p>
+          {{ srcs(f.srcs) }}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── SCHEDULE ───────────── -->
+<section class="sec sec-alt" id="schedule">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">04 · 일정</p>
+      <h2>다음 단계 타임라인</h2>
+      <p class="sec-sub"><span class="kd kd-fixed">확정</span> 날짜가 정해진 일정 <span class="kd kd-planned">예정</span> 발표된 예정일 <span class="kd kd-est">전망</span> 이 사이트의 추정</p>
+    </div>
+
+    <ol class="tl">
+      {% for u in upcoming %}
+      <li class="tl-i k-{{ u.kind }}{{ ' hl' if u.hl else '' }}">
+        <div class="tl-when">
+          <b>{{ u.when }}</b>
+          {% if u.kind != 'est' and u.dday is not none %}<span class="dd mono" data-until="{{ u.d }}">{% if u.dday == 0 %}D-DAY{% elif u.dday > 0 %}D-{{ u.dday }}{% else %}D+{{ -u.dday }}{% endif %}</span>{% endif %}
+        </div>
+        <span class="tl-node" aria-hidden="true"></span>
+        <div class="tl-body">
+          <div class="tl-tags"><span class="kd kd-{{ u.kind }}">{{ u.kind_label }}</span>{{ pathtag(u.path) }}</div>
+          <h4>{{ u.t }}</h4>
+          <p>{{ u.n }}</p>
+          {{ srcs(u.srcs) }}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <details class="past">
+      <summary><span>지나온 길 {{ past|length }}건 보기</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <ol class="past-l">
+        {% for p in past %}
+        <li><time>{{ p.when }}</time>{{ pathtag(p.path) }}<span class="pt">{{ p.t }}</span>{{ srcs(p.srcs) }}</li>
+        {% endfor %}
+      </ol>
+    </details>
+  </div>
+</section>
+
+<!-- ───────────── EU VOTE ───────────── -->
+<section class="sec" id="eu">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">05 · EU 표결</p>
+      <h2>EU 표결 계산기 <span class="h-dd mono" data-until="{{ eu.meeting }}">{% if eu.dday > 0 %}D-{{ eu.dday }}{% elif eu.dday == 0 %}D-DAY{% else %}종료{% endif %}</span></h2>
+      <p class="sec-sub">{{ fmt_day(eu.meeting, year=True) }} EU 자동차기술위원회(TCMV). 가결되면 네덜란드 승인이 EU 27개국으로 넓어지고, 국토부가 기댈 수 있는 근거가 크게 늘어납니다. 나라를 눌러 시나리오를 바꿔 보세요.</p>
+    </div>
+
+    <div class="eu card" id="euCalc">
+      <div class="eu-meters">
+        <div class="meter">
+          <div class="m-h"><span>찬성 회원국</span><b><span id="euN">{{ eu.yes_n }}</span> / 27</b></div>
+          <div class="m-bar"><i id="euNBar" style="width: {{ (eu.yes_n / 27 * 100)|round(1) }}%"></i><span class="m-th" style="left: {{ (15/27*100)|round(2) }}%"><em>15개국</em></span></div>
+        </div>
+        <div class="meter">
+          <div class="m-h"><span>찬성국 인구 비중</span><b><span id="euP">{{ eu.yes_pop }}</span>%</b></div>
+          <div class="m-bar"><i id="euPBar" style="width: {{ eu.yes_pop }}%"></i><span class="m-th" style="left: 65%"><em>65%</em></span></div>
+        </div>
+        <div class="eu-verdict" id="euVerdict" data-pass="{{ 'y' if eu.passes else 'n' }}">
+          {% if eu.passes %}가결 요건 충족{% else %}가결까지 <b>{{ eu.need_n }}개국</b> · <b>{{ eu.need_pop }}%p</b> 부족{% endif %}
+        </div>
+      </div>
+
+      <div class="eu-presets" role="group" aria-label="시나리오">
+        <button type="button" data-preset="now" class="is-on">현재 표명 기준</button>
+        <button type="button" data-preset="es">+ 스페인 찬성</button>
+        <button type="button" data-preset="pl">+ 폴란드 찬성</button>
+        <button type="button" data-preset="none">독일 기권 시</button>
+      </div>
+
+      <ul class="eu-grid" id="euGrid">
+        {% for c in eu.countries %}
+        <li><button type="button" class="ec st-{{ c.st }}{{ ' yes' if c.st in ['approved','declared','support'] else '' }}" data-c="{{ c.c }}" data-pop="{{ c['pop'] }}" data-st="{{ c.st }}" aria-pressed="{{ 'true' if c.st in ['approved','declared','support'] else 'false' }}">
+          <span class="ec-c">{{ c.c }}</span><span class="ec-n">{{ c.n }}</span><span class="ec-p">{{ c.share }}%</span>
+        </button></li>
+        {% endfor %}
+      </ul>
+      <div class="eu-legend">
+        <span><i class="lg st-approved"></i>이미 인정(12)</span>
+        <span><i class="lg st-declared"></i>찬성 표명</span>
+        <span><i class="lg st-support"></i>지지 표명</span>
+        <span><i class="lg st-sideline"></i>유보</span>
+        <span><i class="lg st-unknown"></i>입장 미확인</span>
+      </div>
+      <p class="fine">{{ eu.rule }}. {{ eu.note }} 인구: {{ eu.pop_basis }}. {{ srcs(eu.srcs) }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── REGIONS ───────────── -->
+<section class="sec sec-alt" id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">06 · 해외</p>
+      <h2>다른 나라는 지금</h2>
+    </div>
+    <div class="regions">
+      {% for r in st.regions %}
+      <article class="region card">
+        <div class="rg-top"><span class="rg-code">{{ r.code }}</span><span class="rg-lab tone-{{ r.tone }}">{{ r.label }}</span></div>
+        <h3>{{ r.name }}</h3>
+        <p>{{ r.body }}</p>
+        {{ srcs(r.srcs) }}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── MY CAR ───────────── -->
+<section class="sec" id="mycar">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">07 · 내 차</p>
+      <h2>내 차는 언제 쓸 수 있을까</h2>
+      <p class="sec-sub">생산지와 FSD 컴퓨터만 알면 됩니다. 차대번호 앞 세 자리로 생산지를 바로 확인할 수 있습니다.</p>
+    </div>
+    <div class="checker card" id="checker">
+      <div class="ck-q">
+        <div class="ck-step">
+          <span class="lab">1 · 생산지</span>
+          <div class="seg-btns" role="radiogroup" aria-label="생산지">
+            <button type="button" role="radio" aria-checked="false" data-k="origin" data-v="cn">중국산<small>상하이</small></button>
+            <button type="button" role="radio" aria-checked="false" data-k="origin" data-v="us">미국산<small>프리몬트 · 텍사스</small></button>
+          </div>
+          <label class="vin">
+            <span>모르면 차대번호(VIN) 앞 3자리</span>
+            <input id="vin" inputmode="text" autocomplete="off" maxlength="17" placeholder="예: LRW">
+          </label>
+        </div>
+        <div class="ck-step">
+          <span class="lab">2 · FSD 컴퓨터</span>
+          <div class="seg-btns" role="radiogroup" aria-label="FSD 컴퓨터">
+            <button type="button" role="radio" aria-checked="false" data-k="hw" data-v="hw4">HW4 · AI4</button>
+            <button type="button" role="radio" aria-checked="false" data-k="hw" data-v="hw3">HW3</button>
+          </div>
+          <p class="hint">차량 화면 <b>컨트롤 › 소프트웨어 › 추가 차량 정보</b>에서 확인할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="ck-r" id="ckResult" aria-live="polite" data-empty="y">
+        <span class="lab">결과</span>
+        <p class="ck-empty">생산지와 컴퓨터를 고르면 결과가 나옵니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── NEWS ───────────── -->
+<section class="sec sec-alt" id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">08 · 뉴스</p>
+      <h2>최신 뉴스</h2>
+      <p class="sec-sub">국내외 기사를 하루 네 번 자동으로 모읍니다. <b class="keymark">주요</b> 표시는 심사 · 승인 · 표결 · 리콜처럼 판단에 영향을 주는 기사입니다.</p>
+    </div>
+    <div class="ntabs" role="tablist" aria-label="뉴스 분류">
+      <button role="tab" class="is-on" data-r="all">전체 <small>{{ news|length }}</small></button>
+      <button role="tab" data-r="key">주요만</button>
+      <button role="tab" data-r="KR">국내</button>
+      <button role="tab" data-r="EU">유럽</button>
+      <button role="tab" data-r="CN">중국 · 일본</button>
+      <button role="tab" data-r="US">미국 · 기타</button>
+    </div>
+    <ul class="nlist" id="nlist">
+      {% for n in news[:80] %}
+      <li class="ni{{ ' hidden-more' if loop.index > 20 else '' }}" data-r="{{ n.region }}" data-key="{{ 'y' if n.key else 'n' }}" data-at="{{ n.at }}">
+        <time>{{ n.md }}</time>
+        <a href="{{ n.u }}" target="_blank" rel="noopener nofollow">{% if n.key %}<b class="keymark">주요</b>{% endif %}<span class="nt">{{ n.t }}</span></a>
+        <span class="nsrc">{{ n.src }}</span>
+        <span class="nreg r-{{ n.region }}">{{ n.rl }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="nmore"><button type="button" id="nMore" class="btn btn-line">더 보기</button></div>
+  </div>
+</section>
+
+<!-- ───────────── FAQ ───────────── -->
+<section class="sec" id="faq">
+  <div class="wrap narrow">
+    <div class="sec-head">
+      <p class="kicker">09 · 질문</p>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      {% for f in st.faq %}
+      <details>
+        <summary><span>{{ f.q }}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
+        <div class="faq-a"><p>{{ f.a }}</p>{{ srcs(f.srcs) }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── VERDICT ───────────── -->
+<section class="verdict" id="verdict">
+  <div class="wrap">
+    <p class="kicker">10 · 전망 · {{ analysis_label }} 분석 기준</p>
+    <h2 class="v-q">그래서, 언제?</h2>
+
+    <div class="v-main">
+      <div class="v-head">
+        <span class="v-lab">현재 가장 높은 확률로 예상되는 시점</span>
+        <p class="v-big">{{ head.l }}</p>
+        <p class="v-sub">{{ head.s }} · 확률 <b>{{ head.p }}%</b></p>
+        <dl class="v-kpi">
+          <div><dt>2027년 안 허용</dt><dd>{{ in2027 }}%</dd></div>
+          <div><dt>중앙값</dt><dd>{{ median.l }}</dd></div>
+          <div><dt>판단 신뢰도</dt><dd>{{ est.confidence }}</dd></div>
+        </dl>
+      </div>
+
+      <div class="v-dist" role="img" aria-label="시점별 확률 분포">
+        {% set pmax = est.buckets | map(attribute="p") | max %}
+        {% for b in est.buckets %}
+        <div class="vb{{ ' on' if b.k == est.headline else '' }}">
+          <span class="vb-p">{{ b.p }}%</span>
+          <span class="vb-bar"><i style="height: {{ (b.p / pmax * 100)|round(1) }}%"></i></span>
+          <span class="vb-l">{{ b.l | replace('년 ', '년<br>') | safe }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="v-grid">
+      <div class="v-box">
+        <h3>왜 이 시점인가</h3>
+        <ol class="v-steps">
+          {% for s in est.steps %}<li><span>{{ s.t }}</span><b>{{ s.m }}</b></li>{% endfor %}
+        </ol>
+        <ul class="v-why">
+          {% for r in est.rationale %}<li>{{ r }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="v-box">
+        <h3>이런 소식이 나오면</h3>
+        <div class="v-ab">
+          <div><span class="ab ab-up">앞당겨짐</span><ul>{% for x in est.faster %}<li>{{ x }}</li>{% endfor %}</ul></div>
+          <div><span class="ab ab-down">늦춰짐</span><ul>{% for x in est.slower %}<li>{{ x }}</li>{% endfor %}</ul></div>
+        </div>
+        <p class="v-hw3">{{ est.hw3 }}</p>
+      </div>
+    </div>
+
+    <div class="v-trend" id="vTrend" data-n="{{ hist|length }}">
+      <div class="vt-h"><h3>예상 추이</h3><span>매일 기록 · {{ fmt_day(hist[0].d) }}부터</span></div>
+      <div class="vt-chart" id="vtChart">
+        {% if hist|length < 3 %}<p class="vt-empty">추이 차트는 기록이 사흘 이상 쌓이면 나타납니다. 오늘 기록: {{ head.l }} {{ head.p }}% · 2027년 안 {{ in2027 }}%</p>{% endif %}
+      </div>
+    </div>
+
+    <p class="v-method">{{ est.method }}</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="brand light" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L27 28 H21.5 L16 15.5 L10.5 28 H5 Z" fill="currentColor"/><rect x="14.6" y="20" width="2.8" height="8" rx="1.4" fill="#e31937"/></svg><span class="word">DAILY FSD</span></a>
+      <div class="share">
+        <button type="button" class="btn btn-line sm" id="shareBtn">공유하기</button>
+        <button type="button" class="btn btn-line sm" id="copyBtn">링크 복사</button>
+        <a class="btn btn-line sm" href="/feed.xml">RSS</a>
+        {% if cfg.repo_url %}<a class="btn btn-line sm" href="{{ cfg.repo_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      </div>
+    </div>
+    <p class="ft-note">공개 보도와 공공 자료를 바탕으로 매일 정리하는 비공식 트래커입니다. 테슬라, 국토교통부, 한국교통안전공단과 관련이 없으며, 예상 시점과 확률은 공식 발표가 아닌 추정입니다. 구매 · 투자 판단의 근거로 쓰지 마세요.</p>
+    <details class="ft-src">
+      <summary>자료 출처 {{ sources|length }}건 펼치기</summary>
+      <ol>
+        {% for s in sources %}<li><a href="{{ s.u }}" target="_blank" rel="noopener nofollow">{{ s.t }}</a><span>{{ s.pub }}{% if s.d %} · {{ s.md }}{% endif %}</span></li>{% endfor %}
+      </ol>
+    </details>
+    <p class="ft-meta">마지막 빌드 {{ now.strftime('%Y.%m.%d %H:%M') }} KST · 분석 기준 {{ analysis_label }}</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.__FSD__ = {{ {"anchors": st.anchors, "times": cfg.update_times, "hw3": est.hw3, "head": head.l, "headp": head.p, "in2027": in2027} | tojson_safe | safe }};</script>
+<script src="/assets/app.js?v={{ version }}" defer></script>
+</body>
+</html>

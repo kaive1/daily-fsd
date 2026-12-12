@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Daily FSD — 중국산 테슬라 FSD 국내 허용 트래커</title>
+  <link>https://daily-fsd.pages.dev/</link>
+  <atom:link href="https://daily-fsd.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>국토부 특례 심사 단계, 해외 결정, 예상 시점 변화를 매일 정리합니다.</description>
+  <language>ko-kr</language>
+  <lastBuildDate>Sat, 12 Dec 2026 14:03:33 +0900</lastBuildDate>
+  <item>
+    <title>12.12 (토) · 첫 공개</title>
+    <link>https://daily-fsd.pages.dev/#today</link>
+    <guid isPermaLink="false">daily-fsd-2026-12-12</guid>
+    <pubDate>Sat, 12 Dec 2026 07:00:00 +0900</pubDate>
+    <description>트래커 공개. 현재 단계는 교통안전공단 기술검토(12월 7일 재제출 이후). 독일 · 프랑스의 EU 표결 지지와 스페인 유보 보도(12월 11일)를 반영했습니다. 예상 분포 첫 공개: 가장 유력한 시점 2027년 3분기(30%), 2027년 안 허용 75%. </description>
+  </item>
+</channel>
+</rss>

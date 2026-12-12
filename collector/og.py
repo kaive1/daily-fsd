@@ -1,0 +1,95 @@
+"""카카오톡 · 메신저 미리보기용 OG 이미지(1200×630)를 매일 새로 그린다."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+FONTS = ROOT / "assets" / "fonts"
+W, H = 1200, 630
+BG = (11, 12, 14)
+WHITE = (255, 255, 255)
+DIM = (150, 153, 160)
+LINE = (44, 48, 54)
+RED = (227, 25, 55)
+
+
+def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONTS / f"Pretendard-{weight}.otf"), size)
+
+
+def make_og(out: Path, ctx: dict) -> None:
+    st, since, nxt = ctx["st"], ctx["since"], ctx["next_event"]
+    im = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(im)
+
+    # 배경: 소실점으로 모이는 차선(오른쪽)
+    vx, vy = 960, 250
+    for x2, col, wd in ((560, LINE, 2), (1360, LINE, 2)):
+        d.line([(vx, vy), (x2, H)], fill=col, width=wd)
+    for x2 in (820, 1100):
+        # 점선 차선
+        steps = 14
+        for i in range(steps):
+            if i % 2:
+                continue
+            t0, t1 = i / steps, (i + 1) / steps
+            p0 = (vx + (x2 - vx) * t0, vy + (H - vy) * t0)
+            p1 = (vx + (x2 - vx) * t1, vy + (H - vy) * t1)
+            d.line([p0, p1], fill=(58, 62, 70), width=3)
+    # 경로 하이라이트
+    path = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(path)
+    for i in range(60):
+        t = i / 60
+        y0 = vy + (H - vy) * t
+        y1 = vy + (H - vy) * (t + 1 / 60)
+        half0, half1 = 40 * t, 40 * (t + 1 / 60)
+        pd.polygon([(vx - half0, y0), (vx + half0, y0), (vx + half1, y1), (vx - half1, y1)], fill=(91, 131, 255, int(20 + 90 * t)))
+    im.paste(path, (0, 0), path)
+    # 왼쪽을 어둡게 덮어 글자 가독성 확보
+    fade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fade)
+    for x in range(W):
+        a = 255 if x < 520 else max(0, int(255 * (1 - (x - 520) / 360)))
+        fd.line([(x, 0), (x, H)], fill=BG + (a,))
+    im.paste(fade, (0, 0), fade)
+    d = ImageDraw.Draw(im)
+
+    # 로고
+    m = 64
+    d.polygon([(m + 11, 64), (m + 22, 88), (m + 17, 88), (m + 11, 75), (m + 5, 88), (m, 88)], fill=WHITE)
+    d.rounded_rectangle([m + 9.6, 80, m + 12.4, 88], radius=1.4, fill=RED)
+    d.text((m + 34, 64), "D A I L Y   F S D", font=font("Bold", 20), fill=WHITE)
+
+    # 제목
+    d.text((64, 150), "중국산 테슬라 FSD,", font=font("ExtraBold", 72), fill=WHITE)
+    d.text((64, 238), "한국은 언제?", font=font("ExtraBold", 72), fill=WHITE)
+
+    # 상태 알약
+    y = 356
+    label = f"{st['status']['label']} · {st['status']['stage']}"
+    f = font("SemiBold", 24)
+    tw = d.textlength(label, font=f)
+    d.rounded_rectangle([64, y, 64 + tw + 64, y + 50], radius=25, fill=(42, 14, 20), outline=(120, 28, 42), width=2)
+    d.ellipse([86, y + 19, 98, y + 31], fill=RED)
+    d.text((112, y + 10), label, font=f, fill=WHITE)
+
+    # 숫자 3개
+    y = 450
+    cells = [(f"D+{since['applied']}", "특례 신청 이후"),
+             (f"{st['fleet']['china_made_3y']:,}대", "대기 중인 중국산 3·Y")]
+    if nxt:
+        cells.append((f"D-{nxt['dday']}" if nxt["dday"] > 0 else "D-DAY", nxt.get("short") or nxt["t"]))
+    x = 64
+    for i, (big, cap) in enumerate(cells):
+        col = (255, 90, 110) if (nxt and i == len(cells) - 1) else WHITE
+        d.text((x, y), big, font=font("Bold", 46), fill=col)
+        d.text((x, y + 60), cap, font=font("Regular", 20), fill=DIM)
+        x += max(d.textlength(big, font=font("Bold", 46)), d.textlength(cap, font=font("Regular", 20))) + 56
+        if i < len(cells) - 1:
+            d.line([(x - 28, y + 6), (x - 28, y + 84)], fill=LINE, width=2)
+
+    d.text((64, H - 46), f"매일 아침 업데이트 · {ctx['cfg']['site_url'].replace('https://', '')}", font=font("Regular", 19), fill=(120, 123, 130))
+    im.save(out, "PNG")

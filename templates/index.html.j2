@@ -14,9 +14,9 @@
 <link rel="canonical" href="{{ cfg.site_url }}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Daily FSD">
-<meta property="og:title" content="중국산 테슬라 FSD, 한국은 언제? — Daily FSD">
+<meta property="og:title" content="[{{ today.month }}/{{ today.day }} 기준] 중국산 테슬라 FSD, 한국은 언제? — Daily FSD">
 <meta property="og:description" content="{{ st.status.label }} · 특례 신청 D+{{ since.applied }}{% if next_event %} · {{ next_event.short or next_event.t }} D-{{ next_event.dday }}{% endif %}. 매일 아침 업데이트.">
-<meta property="og:url" content="{{ cfg.site_url }}/">
+<meta property="og:url" content="{{ cfg.site_url }}/?d={{ today.isoformat() }}">
 <meta property="og:image" content="{{ cfg.site_url }}/og.png?v={{ today.isoformat() }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -542,7 +542,7 @@
     <div class="ft-top">
       <a class="brand light" href="#top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L27 28 H21.5 L16 15.5 L10.5 28 H5 Z" fill="currentColor"/><rect x="14.6" y="20" width="2.8" height="8" rx="1.4" fill="#e31937"/></svg><span class="word">DAILY FSD</span></a>
       <div class="share">
-        <button type="button" class="btn btn-line sm" id="shareBtn">공유하기</button>
+        <button type="button" class="btn btn-line sm" id="shareBtn" data-title="[{{ today.month }}/{{ today.day }} 기준] 중국산 테슬라 FSD, 한국은 언제?" data-url="{{ cfg.site_url }}/?d={{ today.isoformat() }}">공유하기</button>
         <button type="button" class="btn btn-line sm" id="copyBtn">링크 복사</button>
         <a class="btn btn-line sm" href="/feed.xml">RSS</a>
       </div>

@@ -250,8 +250,11 @@
     else say(url);
   };
   var sb = $("#shareBtn"), cb = $("#copyBtn");
+  var ogt = document.querySelector('meta[property="og:title"]');
+  var sTitle = (sb && sb.getAttribute("data-title")) || (ogt && ogt.content) || document.title;
+  if (sb && sb.getAttribute("data-url")) url = sb.getAttribute("data-url");
   if (sb) sb.addEventListener("click", function () {
-    if (navigator.share) navigator.share({ title: document.title, url: url }).catch(function () {});
+    if (navigator.share) navigator.share({ title: sTitle, text: sTitle, url: url }).catch(function () {});
     else copy();
   });
   if (cb) cb.addEventListener("click", copy);

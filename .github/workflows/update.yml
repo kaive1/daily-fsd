@@ -1,20 +1,12 @@
 name: update
 
+# 하루 한 번 갱신.
+# 평소에는 매일 아침 분석 작업이 뉴스 수집 · 분석 · 빌드를 한 번에 올리고,
+# 이 워크플로는 07:33(KST)에 그날 뉴스 갱신이 없을 때만 대신 수집 · 빌드한다.
 on:
   schedule:
-    - cron: "40 21 * * *"   # 06:40 KST
-    - cron: "40 2 * * *"    # 11:40 KST
-    - cron: "40 8 * * *"    # 17:40 KST
-    - cron: "40 12 * * *"   # 21:40 KST
+    - cron: "33 22 * * *"   # 07:33 KST
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "data/state.json"
-      - "data/config.json"
-      - "templates/**"
-      - "collector/**"
-      - "site/assets/**"
 
 permissions:
   contents: write
@@ -33,15 +25,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: 오늘 갱신 여부 확인
+        id: chk
+        run: |
+          today=$(TZ=Asia/Seoul date +%F)
+          last=$(python3 -c "import json;print(json.load(open('data/news.json')).get('updated_at','')[:10])")
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "$today" ]; then
+            echo "오늘 이미 갱신됨 — 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.chk.outputs.skip != '1'
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - if: steps.chk.outputs.skip != '1'
+        run: pip install -r requirements.txt
       - name: 뉴스 수집
+        if: steps.chk.outputs.skip != '1'
         run: python collector/news.py || true
       - name: 사이트 빌드
+        if: steps.chk.outputs.skip != '1'
         run: python collector/build.py
       - name: 변경분 저장
+        if: steps.chk.outputs.skip != '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,6 +55,7 @@ jobs:
           git commit -m "자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
       - name: 공개 저장소로 복제
+        if: steps.chk.outputs.skip != '1'
         env:
           MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
           MIRROR_REPO: ${{ vars.MIRROR_REPO }}

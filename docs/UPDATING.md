@@ -1,6 +1,6 @@
 # 분석 갱신 기준
 
-매일 아침 `data/state.json`을 최신 사실에 맞게 고칩니다. 뉴스 수집과 빌드는 GitHub Actions가 자동으로 하므로, 이 문서는 사람이 판단해야 하는 부분만 다룹니다.
+매일 아침 `data/state.json`을 최신 사실에 맞게 고칩니다. 갱신은 하루 한 번입니다. 아침 분석 작업이 뉴스 수집(`collector/news.py`) · 분석 · 빌드를 한 번에 올리고, 그날 뉴스 갱신이 없으면 GitHub Actions가 07:33에 수집 · 빌드만 대신합니다. 이 문서는 사람이 판단해야 하는 부분을 다룹니다.
 
 ## 1. 확인할 곳
 
@@ -50,6 +50,7 @@
 ## 5. 마무리
 
 ```bash
+python collector/news.py    # 뉴스 수집(실패해도 계속)
 python collector/build.py   # 합계 · 최고 구간 검사 포함
 git add data site && git commit -m "분석 갱신 YYYY-MM-DD" && git push
 ```

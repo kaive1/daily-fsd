@@ -140,7 +140,7 @@
         <div class="card next-up">
           <span class="lab">다음 자동 업데이트까지</span>
           <b id="nextUpdate" class="mono">--:--:--</b>
-          <small>뉴스는 하루 4번({{ cfg.update_times|join(' · ') }}) 자동 수집, 단계 · 쟁점 · 전망 분석은 매일 아침 갱신</small>
+          <small>하루 한 번, 매일 아침 {{ cfg.update_times[0] }} 전후에 뉴스와 단계 · 쟁점 · 전망 분석을 함께 갱신</small>
         </div>
         <div class="card log">
           <h4>최근 브리핑</h4>
@@ -425,7 +425,7 @@
     <div class="sec-head">
       <p class="kicker">08 · 뉴스</p>
       <h2>최신 뉴스</h2>
-      <p class="sec-sub">국내외 기사를 하루 네 번 자동으로 모읍니다. <b class="keymark">주요</b> 표시는 심사 · 승인 · 표결 · 리콜처럼 판단에 영향을 주는 기사입니다.</p>
+      <p class="sec-sub">국내외 기사를 매일 아침 자동으로 모읍니다. <b class="keymark">주요</b> 표시는 심사 · 승인 · 표결 · 리콜처럼 판단에 영향을 주는 기사입니다.</p>
     </div>
     <div class="ntabs" role="tablist" aria-label="뉴스 분류">
       <button role="tab" class="is-on" data-r="all">전체 <small>{{ news|length }}</small></button>

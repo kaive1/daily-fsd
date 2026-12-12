@@ -2,6 +2,8 @@
 {% block title %}{{ b.label }} 중국산 테슬라 FSD 브리핑 — {{ b.title }} | Daily FSD{% endblock %}
 {% block description %}{{ b.label }} 중국산 모델 3·Y 감독형 FSD 국내 허용 현황. {{ b.body[:110] }}{% endblock %}
 {% block path %}/brief/{{ b.date }}/{% endblock %}
+{% block og_title %}[{{ b.date[5:7]|int }}/{{ b.date[8:10]|int }} 기준] 중국산 테슬라 FSD 브리핑{% endblock %}
+{% block og_desc %}{{ b.title }}. {{ b.body[:100] }}{% if b.body|length > 100 %}…{% endif %}{% endblock %}
 {% block og %}{{ cfg.site_url }}/brief/{{ b.date }}/og.png{% endblock %}
 {% block ld %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "NewsArticle", "headline": b.label ~ " 중국산 테슬라 FSD 브리핑 — " ~ b.title, "datePublished": b.date, "dateModified": (now.isoformat() if b.is_today else b.date), "inLanguage": "ko-KR", "description": b.body, "mainEntityOfPage": cfg.site_url ~ "/brief/" ~ b.date ~ "/", "publisher": {"@type": "Organization", "name": "Daily FSD"}} | tojson_safe | safe }}</script>{% endblock %}
 {% block body %}

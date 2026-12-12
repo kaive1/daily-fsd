@@ -1,0 +1,27 @@
+name: mirror
+
+# 원본 저장소의 main 이 바뀔 때(분석 갱신 등) 공개 저장소로 그대로 복제
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    if: vars.ROLE == 'source' && vars.MIRROR_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 공개 저장소로 복제
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          if [ -z "$MIRROR_TOKEN" ]; then echo "MIRROR_TOKEN 없음 — 건너뜀"; exit 0; fi
+          git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/${{ vars.MIRROR_REPO }}.git" HEAD:main

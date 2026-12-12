@@ -25,6 +25,8 @@ concurrency:
 
 jobs:
   update:
+    # 원본 저장소(변수 ROLE=source)에서만 실행 — 공개 미러에서는 건너뜀
+    if: vars.ROLE == 'source'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -45,3 +47,8 @@ jobs:
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: 공개 저장소로 복제
+        if: env.MIRROR_TOKEN != '' && vars.MIRROR_REPO != ''
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/${{ vars.MIRROR_REPO }}.git" HEAD:main

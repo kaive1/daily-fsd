@@ -256,6 +256,42 @@
   });
   if (cb) cb.addEventListener("click", copy);
 
+  /* ── 홈 화면 추가(앱 설치) ── */
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(function () {});
+  var ab = $("#appBtn"), sheet = $("#appSheet");
+  if (ab && sheet) {
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
+    var android = /Android/i.test(ua);
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    var kakao = /KAKAOTALK/i.test(ua);
+    var inapp = kakao || /NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|BAND\/|DaumApps|everytimeApp/i.test(ua);
+    var deferred = null;
+    if (!standalone && (ios || android)) ab.hidden = false;
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; if (!standalone) ab.hidden = false; });
+    var closeSheet = function () { sheet.hidden = true; };
+    window.addEventListener("appinstalled", function () { ab.hidden = true; deferred = null; closeSheet(); say("홈 화면에 추가했습니다"); });
+    $$("[data-close]", sheet).forEach(function (el) { el.addEventListener("click", closeSheet); });
+    var steps = function () {
+      if (inapp) return ["화면의 <b>⋯ 또는 ⋮ 메뉴</b>를 누르세요", "<b>다른 브라우저로 열기</b>(기본 브라우저로 열기)를 누르세요", "열린 브라우저에서 <b>앱 설치</b>를 한 번 더 누르면 됩니다"];
+      if (ios) return ["<b>공유 버튼(□↑)</b>을 누르세요 — 안 보이면 주소창 옆 <b>⋯</b> 메뉴 안에 있어요", "목록을 올려 <b>홈 화면에 추가</b>를 누르세요", "오른쪽 위 <b>추가</b>를 누르면 끝입니다"];
+      return ["브라우저 오른쪽 위 <b>⋮ 메뉴</b>를 누르세요 (삼성 인터넷은 아래쪽 <b>≡</b>)", "<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요", "<b>설치</b>(추가)를 누르면 끝입니다"];
+    };
+    ab.addEventListener("click", function () {
+      if (deferred) {
+        var p = deferred; deferred = null;
+        p.prompt();
+        if (p.userChoice) p.userChoice.then(function (r) { if (r && r.outcome === "accepted") ab.hidden = true; });
+        return;
+      }
+      $("#asSteps").innerHTML = steps().map(function (t) { return "<li><span>" + t + "</span></li>"; }).join("");
+      var ext = $("#asExt");
+      ext.hidden = !kakao;
+      if (kakao) ext.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+      sheet.hidden = false;
+    });
+  }
+
   /* ── 스크롤 등장 ── */
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var targets = $$(".sec-head, .card, .fcard, .tl-i, .ptile, .v-box, .v-main, .faq details");

@@ -2,6 +2,8 @@
   Cache-Control: public, max-age=0, must-revalidate
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+/sw.js
+  Cache-Control: no-cache
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
 /og.png

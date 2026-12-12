@@ -24,6 +24,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily FSD">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Daily FSD 업데이트" href="/feed.xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -40,6 +43,7 @@
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L27 28 H21.5 L16 15.5 L10.5 28 H5 Z" fill="currentColor"/><rect x="14.6" y="20" width="2.8" height="8" rx="1.4" fill="#e31937"/></svg>
       <span class="word">DAILY FSD</span>
     </a>
+    <button type="button" class="nav-app" id="appBtn" hidden aria-label="홈 화면에 앱으로 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 16v2.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>앱 설치</button>
     <a class="nav-cta" href="#verdict">전망 보기</a>
     <nav class="links" aria-label="섹션">
       <a href="#today">오늘</a>
@@ -551,6 +555,17 @@
   </div>
 </footer>
 
+<div class="appsheet" id="appSheet" hidden>
+  <div class="as-back" data-close></div>
+  <div class="as-card" role="dialog" aria-modal="true" aria-labelledby="asTitle">
+    <img class="as-ico" src="/icon-192.png" alt="" width="48" height="48">
+    <h3 id="asTitle">홈 화면에 Daily FSD 추가</h3>
+    <p class="as-sub">앱처럼 바로 열리고, 매일 아침 갱신된 내용을 한 번에 볼 수 있어요.</p>
+    <ol class="as-steps" id="asSteps"></ol>
+    <a class="as-btn" id="asExt" href="#" hidden>기본 브라우저로 열기</a>
+    <button type="button" class="as-close" data-close>닫기</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.__FSD__ = {{ {"anchors": st.anchors, "times": cfg.update_times, "hw3": est.hw3, "head": head.l, "headp": head.p, "in2027": in2027} | tojson_safe | safe }};</script>
 <script src="/assets/app.js?v={{ version }}" defer></script>

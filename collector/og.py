@@ -19,6 +19,41 @@ def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONTS / f"Pretendard-{weight}.otf"), size)
 
 
+def _grad(h: int, stops: list[tuple[float, tuple[int, int, int]]]) -> Image.Image:
+    """세로 그라데이션 띠(1×h)를 만든다. stops: (위치 0~1, RGB)."""
+    col = Image.new("RGB", (1, h))
+    px = col.load()
+    for y in range(h):
+        t = y / max(1, h - 1)
+        for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
+            if p0 <= t <= p1:
+                k = (t - p0) / (p1 - p0) if p1 > p0 else 0
+                px[0, y] = tuple(round(a + (b - a) * k) for a, b in zip(c0, c1))
+                break
+    return col
+
+
+SILVER = [(0.0, (255, 255, 255)), (0.55, (201, 204, 210)), (1.0, (142, 147, 155))]
+REDG = [(0.0, (255, 90, 107)), (1.0, (227, 25, 55))]
+
+
+def _rich(im: Image.Image, x: float, y: int, parts: list[tuple[str, object]], f: ImageFont.FreeTypeFont) -> None:
+    """한 줄을 조각별 색(단색 RGB 또는 그라데이션 stops)으로 그린다 — 홈페이지 제목 강조와 같은 톤."""
+    d = ImageDraw.Draw(im)
+    asc, desc = f.getmetrics()
+    for text, paint in parts:
+        w = d.textlength(text, font=f)
+        if isinstance(paint, list):
+            h = asc + desc
+            mask = Image.new("L", (int(w) + 8, h + 8), 0)
+            ImageDraw.Draw(mask).text((0, 0), text, font=f, fill=255)
+            fill = _grad(h + 8, paint).resize(mask.size)
+            im.paste(fill, (int(x), y), mask)
+        else:
+            d.text((x, y), text, font=f, fill=paint)
+        x += w
+
+
 def make_og(out: Path, ctx: dict) -> None:
     st, since, nxt = ctx["st"], ctx["since"], ctx["next_event"]
     im = Image.new("RGB", (W, H), BG)
@@ -64,8 +99,10 @@ def make_og(out: Path, ctx: dict) -> None:
     d.text((m + 34, 64), "D A I L Y   F S D", font=font("Bold", 20), fill=WHITE)
 
     # 제목
-    d.text((64, 150), "중국산 테슬라 FSD,", font=font("ExtraBold", 72), fill=WHITE)
-    d.text((64, 238), "한국은 언제?", font=font("ExtraBold", 72), fill=WHITE)
+    ft = font("ExtraBold", 72)
+    _rich(im, 64, 150, [("중국산 ", WHITE), ("테슬라", SILVER), (" FSD,", WHITE)], ft)
+    _rich(im, 64, 238, [("한국은 ", WHITE), ("언제?", REDG)], ft)
+    d = ImageDraw.Draw(im)
 
     # 상태 알약
     y = 356

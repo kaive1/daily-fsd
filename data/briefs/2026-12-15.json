@@ -1,0 +1,173 @@
+{
+ "date": "2026-12-15",
+ "fresh": true,
+ "title": "EU 표결 회의 당일… 국내는 공단 검토 계속, 새 공식 발표 없음",
+ "body": "오늘(15일, 화) 브뤼셀 자동차기술위원회(TCMV) 회의에서 Tesla Assisted Driving가 '표결 가능' 안건으로 다뤄집니다. 회의 직전까지 새로 입장을 밝힌 회원국은 확인되지 않았고, 공개 찬성은 승인 12개국과 프랑스, 긍정 신호는 독일 정도라 실제 표결 여부와 결과는 회의 뒤에야 알 수 있습니다. 국내에서는 유럽 승인 확산으로 국토부의 '국제기준 부적합' 논리가 약해진다는 분석 기사가 나왔지만, 국토부 · 공단의 새 발표는 없어 분포는 그대로 둡니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "fsd-eu-tracker.de",
+   "u": "https://fsd-eu-tracker.de/en/",
+   "d": "2026-12-11"
+  },
+  {
+   "pub": "Business Upturn (Reuters 인용)",
+   "u": "https://businessupturn.com/technology/europe-split-on-teslas-assisted-driving-as-a-bloc-wide-approval-vote-nears/",
+   "d": "2026-12-11"
+  },
+  {
+   "pub": "인베스트조선",
+   "u": "https://www.investchosun.com/site/data/html_dir/2026/12/13/2026121380042.html",
+   "d": "2026-12-14"
+  }
+ ],
+ "log": [
+  "새 공식 발표는 없었습니다. EU TCMV 회의(15일) 직전까지 새로 입장을 밝힌 회원국이 확인되지 않아 회원국 표는 그대로 뒀습니다.",
+  "국내는 국토부 · 공단의 새 발표가 없어 분포를 바꾸지 않았습니다. EU 표결 여부와 결과는 다음 갱신에 반영합니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 자동차안전연구원이 자료를 검토하는 단계입니다. 국토부 장관은 미국 사고 조사 결과 등 자료를 받아야 안전성을 검토할 수 있다는 입장입니다(12월 10일 인터뷰). 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "특례 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 30,
+  "in2027": 75,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 18,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 30,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 12,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 13,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": "2026-12-15",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.15 (화)",
+   "kind": "fixed",
+   "kind_label": "확정",
+   "t": "EU 자동차기술위원회(TCMV) 회의",
+   "short": "EU 표결",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "공단 보완자료 검토 의견",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-27",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.27 (일)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "UN R171 02 시리즈 국제 발효",
+   "short": "국제기준 발효",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-03-31",
+   "w": "2027년 1분기",
+   "when": "2027년 1분기",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "특례 심의 착수",
+   "short": null,
+   "path": "A",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Tesla Soars 5% on FSD Expansion: Musk Says AI4 Cars Are “Capable of Being a Robotaxi”",
+   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUVVOUkhfQ2ZoTVVxaF9GN2dPVHB3VTNOb2xlRElZZmxJRmpCbFpDVURtdm9hTjZaNnFmN3Y1MzRGc09IM29tZTYzbzAzSThFdmF2NnEwdG9nYjE4TURhOWo5TTR5U1I3bkpuR296ZDRDVVc5R25DNmRveE1kQkw0V2JKYWpFWno4R0h6Rzg0OXhGeGJ1dFFB?oc=5",
+   "src": "Yahoo Finance",
+   "key": false,
+   "rl": "해외",
+   "region": "GL",
+   "hm": "04:46"
+  }
+ ],
+ "news_n": 1
+}

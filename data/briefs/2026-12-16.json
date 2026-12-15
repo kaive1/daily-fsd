@@ -1,0 +1,199 @@
+{
+ "date": "2026-12-16",
+ "fresh": false,
+ "title": "교통안전공단 기술검토 단계 유지 · 새 기사 6건",
+ "body": "12.15 (화) 분석 이후 심사 단계에 공개된 변화는 없습니다. 아래에 이날 나온 기사를 모았습니다.",
+ "move": "same",
+ "srcs": [],
+ "log": [],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 자동차안전연구원이 자료를 검토하는 단계입니다. 국토부 장관은 미국 사고 조사 결과 등 자료를 받아야 안전성을 검토할 수 있다는 입장입니다(12월 10일 인터뷰). 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "특례 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "공단 보완자료 검토 의견",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-27",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.27 (일)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "UN R171 02 시리즈 국제 발효",
+   "short": "국제기준 발효",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-03-31",
+   "w": "2027년 1분기",
+   "when": "2027년 1분기",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "특례 심의 착수",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-25",
+   "to": "2027-02-28",
+   "w": "2027년 2월 전후",
+   "when": "2027년 2월 전후",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "EU 집행위 이행결정 채택 · 공표",
+   "short": null,
+   "path": "C",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Tesla Rises 4% on Long-Awaited EU Assisted Driving Approval: “The Software Is Ready to Go”",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQazZVVVlQVER0TEpsZWpsZEUxbFRxTXR6dlp4cC00TzRqcWswTldielNNQlQ5bmpiOFppZDA1Mmd5bVU3QlJiQ3VPWDNVb3NuVThtODdpQjM1d2lvZjlUQTlTWEx6MURXR1FDSHJNRHRPdG1NT1pmcEVIUHo3LVlYTGZsM0dIXzJxNzAxT2w3Z2hLZ2R5dEE?oc=5",
+   "src": "Yahoo Finance",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:01"
+  },
+  {
+   "t": "Tesla Assisted Driving wins EU-wide approval, signaling massive expansion",
+   "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORVhQODhjUzdCR3ZMOEJ3a3Y1aXY3UkM4YTc1djFJRnZ2YkZUeDhkQzc4MUZxZk0tQ2owcEdNbU1rN3FYakQxdVZoVldSeEVoQnV4LWtnVmt6NjJBaW9VSERabVFKdGM1OWhqV2dLMXBjYUxBSnpYa3p2STU3alhSeXNB?oc=5",
+   "src": "Teslarati",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:08"
+  },
+  {
+   "t": "EU member states approve Tesla's assisted driving software",
+   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZzdiQnNRMDVpZGg2RXl0RXBVY1UxcWtfQWVlMnJiNDRaZDFWREJ4dVBid3N0bUR0bVhZNjkzbUFxcGlWcjUzWGh3YXRSN3l1eG1EVTZWMHl4VHBGNHBKZ0t3djhQa2JsQVpRTElVUWJOSERJRlR0b09XRmF1WlB6TlJHcFRiZlJzYlR5Ym1vVVctVFdoc2t4YVJYZldCUQ?oc=5",
+   "src": "Anadolu Ajansı",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:51"
+  },
+  {
+   "t": "EU 전역 문턱 넘은 테슬라 FSD…한국 18만대는 언제",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1SMnNRMEdHWE9jQ25tbVpMN1kyUHcwS0tQQ19JVE5qM1hFTVRZRWQwcDIxT1pJbGg2cU9SQ2tmY2xJTFFYRlNJZDlqcUdha1Y1bXk3bk1mdk5LNmdFWjM2RW1LYnlsTFRmWjZsQ2ZiMA?oc=5",
+   "src": "전남일보|진일보",
+   "key": false,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:07"
+  },
+  {
+   "t": "Tesla FSD Is Now Legal In Europe",
+   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8yajNtS1BpRTN0MWNBdFFhLWRURnZjMUxKeFJ6djBJSUZSODNWdnM1cHlSVEdBWWlHQUxzbTUzUTZRQWtpbEtadHJxVDE1SVl3c241M2NuaExhRWdpRkRFSjVQbmE0VE5Oel9IZ05hT09aQm5sQUREbE1R?oc=5",
+   "src": "Jalopnik",
+   "key": false,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:26"
+  },
+  {
+   "t": "Tesla wins key EU nod for assisted driving tech, a boost in EV battle",
+   "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNnpVa3NRMGN3OUJpOHpVZGZIWDFSWTc2RXlDLUJ5Njl0emMyTnNQUlJSSWpsT3VxNjdDemw1MWZYNldCRWxMZXRCeUp1eEpiQnRyUzZkcjREcnlZQ1dNOVZQb0owNmEyQV9EWDhQbmZNM09KQ2U1NnhBeEVvazh1dGZFSWMwNi0zcHFFQ3lYVDNvaTRJcEtYZHNtcGV3Ym9pQVU5MHRWZ1dUWWVn?oc=5",
+   "src": "Reuters",
+   "key": false,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "00:56"
+  }
+ ],
+ "news_n": 6
+}

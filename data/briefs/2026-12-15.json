@@ -1,29 +1,30 @@
 {
  "date": "2026-12-15",
  "fresh": true,
- "title": "EU 표결 회의 당일… 국내는 공단 검토 계속, 새 공식 발표 없음",
- "body": "오늘(15일, 화) 브뤼셀 자동차기술위원회(TCMV) 회의에서 Tesla Assisted Driving가 '표결 가능' 안건으로 다뤄집니다. 회의 직전까지 새로 입장을 밝힌 회원국은 확인되지 않았고, 공개 찬성은 승인 12개국과 프랑스, 긍정 신호는 독일 정도라 실제 표결 여부와 결과는 회의 뒤에야 알 수 있습니다. 국내에서는 유럽 승인 확산으로 국토부의 '국제기준 부적합' 논리가 약해진다는 분석 기사가 나왔지만, 국토부 · 공단의 새 발표는 없어 분포는 그대로 둡니다.",
- "move": "same",
+ "title": "EU 회원국, 테슬라 보조주행 전역 승인안 가결… 집행위 결정 남아",
+ "body": "15일 브뤼셀 자동차기술위원회(TCMV)에서 EU 회원국들이 Tesla Assisted Driving(감독형 FSD의 유럽 명칭)의 EU 전역 승인안에 찬성했다고 로이터가 보도했고, 집행위 대변인도 dpa에 이를 확인했습니다. 국가별 찬반은 공개되지 않았고, 집행위가 이행결정을 채택 · 공표해야 배포가 시작되는데 날짜는 나오지 않았습니다. 국내에 직접 효력은 없지만 특례 심사에서 기댈 선례가 커져, 2027년 안 허용 확률 추정을 75%에서 80%로 올렸습니다.",
+ "move": "earlier",
  "srcs": [
   {
-   "pub": "fsd-eu-tracker.de",
-   "u": "https://fsd-eu-tracker.de/en/",
-   "d": "2026-12-11"
+   "pub": "Reuters (Yahoo Finance 전재)",
+   "u": "https://finance.yahoo.com/technology/articles/eu-countries-approve-tesla-assisted-104022482.html",
+   "d": "2026-12-15"
   },
   {
-   "pub": "Business Upturn (Reuters 인용)",
-   "u": "https://businessupturn.com/technology/europe-split-on-teslas-assisted-driving-as-a-bloc-wide-approval-vote-nears/",
-   "d": "2026-12-11"
+   "pub": "L'essentiel (dpa 인용)",
+   "u": "https://lessentiel.lu/fr/story/tesla-assisted-driving-feu-vert-de-l-ue-au-systeme-de-conduite-assistee-de-tesla-103685852",
+   "d": "2026-12-15"
   },
   {
-   "pub": "인베스트조선",
-   "u": "https://www.investchosun.com/site/data/html_dir/2026/12/13/2026121380042.html",
-   "d": "2026-12-14"
+   "pub": "dpa (Schwäbische 전재)",
+   "u": "https://www.schwaebische.de/wirtschaft/eu-gibt-gruenes-licht-fuer-teslas-neues-fahrassistenzsystem-5087414",
+   "d": "2026-12-15"
   }
  ],
  "log": [
-  "새 공식 발표는 없었습니다. EU TCMV 회의(15일) 직전까지 새로 입장을 밝힌 회원국이 확인되지 않아 회원국 표는 그대로 뒀습니다.",
-  "국내는 국토부 · 공단의 새 발표가 없어 분포를 바꾸지 않았습니다. EU 표결 여부와 결과는 다음 갱신에 반영합니다."
+  "저녁 갱신: EU TCMV 표결이 가결돼 예상 분포를 조정했습니다. 2027년 2분기 18→21%, 3분기 30→32%, 2028년 상반기 12→10%, 하반기 이후 13→10%로 2027년 안 허용 확률은 75→80%입니다.",
+  "최유력 시점은 2027년 3분기 그대로입니다. EU 결정은 국내에 직접 효력이 없고, 공단 검토와 미국 결함조사 자료 문제는 바뀌지 않았습니다.",
+  "국가별 찬반은 공개되지 않아 회원국 표는 표결 전 입장 그대로 뒀습니다."
  ],
  "status": {
   "label": "국토부 특례 심사 진행 중",
@@ -68,8 +69,8 @@
  ],
  "est": {
   "head": "2027년 3분기",
-  "hp": 30,
-  "in2027": 75,
+  "hp": 32,
+  "in2027": 80,
   "buckets": [
    {
     "l": "2027년 1분기",
@@ -78,12 +79,12 @@
    },
    {
     "l": "2027년 2분기",
-    "p": 18,
+    "p": 21,
     "k": "2027Q2"
    },
    {
     "l": "2027년 3분기",
-    "p": 30,
+    "p": 32,
     "k": "2027Q3"
    },
    {
@@ -93,31 +94,18 @@
    },
    {
     "l": "2028년 상반기",
-    "p": 12,
+    "p": 10,
     "k": "2028H1"
    },
    {
     "l": "2028년 하반기 이후",
-    "p": 13,
+    "p": 10,
     "k": "2028H2+"
    }
   ],
   "headline": "2027Q3"
  },
  "upcoming": [
-  {
-   "d": "2026-12-15",
-   "from": null,
-   "to": null,
-   "w": null,
-   "when": "12.15 (화)",
-   "kind": "fixed",
-   "kind_label": "확정",
-   "t": "EU 자동차기술위원회(TCMV) 회의",
-   "short": "EU 표결",
-   "path": "C",
-   "hl": null
-  },
   {
    "d": null,
    "from": "2026-12-21",
@@ -156,9 +144,94 @@
    "short": null,
    "path": "A",
    "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-25",
+   "to": "2027-02-28",
+   "w": "2027년 2월 전후",
+   "when": "2027년 2월 전후",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "EU 집행위 이행결정 채택 · 공표",
+   "short": null,
+   "path": "C",
+   "hl": null
   }
  ],
  "news": [
+  {
+   "t": "[디깅노트] 기약 없는 FSD, 등잔 밑 어두운 국토부",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE95X290SUZ6MWhCOFY1dnZhSjdYNTJ6SVVNa3NCbUxjZzVFWThSTGRIMHpWU0E0SXh2X2NSUExWR2xKNG9oemlLVkpLSENNNkVRZlowRTA1NGxYYTNDVzJnV3o5cm41QWly0gFsQVVfeXFMUHJOT0MtcDBrQVVJbG1vMnM4NS1TZ1BScDFLeDIwVS1iQXZRMmFfQTdwSGN3bGhtdHBLUUV6LU5POEpFRkRieXl5SFhIdG50TlJYVlUtd2JuWmpzODllTDJiR3BOeGFJZ3pERUhS?oc=5",
+   "src": "블로터",
+   "key": true,
+   "rl": "국내",
+   "region": "KR",
+   "hm": "08:10"
+  },
+  {
+   "t": "중국산 테슬라 18만대 FSD 제한…국내 특례 심사 진행",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51a0hUcU52aC13TERyNXlFMUNWcENSY3hPT0phSUNhV29oaVJ1dGhEdGJzd3Y0a01TQXJtVGxPcW9HSnBFNmk5eWZVMHh1UVV1QnFmQVNtVS01bnQxTlJJcQ?oc=5",
+   "src": "제주교통복지신문",
+   "key": true,
+   "rl": "국내",
+   "region": "KR",
+   "hm": "11:15"
+  },
+  {
+   "t": "테슬라 FSD, 유럽 전역으로 확대되나…EU 승인 논의",
+   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE94Tm50eUx1c3RWWFFQSEhZZWEyaUJldl9mbDB3eWV0MVE2bG9icHdsVE0tb0dIRG9ITGc3SWJkOE5xaXlJZXFsYUtiMFVSNk4zYXFIaXV6VmNteEtHMkJoa1YtSGo?oc=5",
+   "src": "매일일보",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "17:01"
+  },
+  {
+   "t": "Tesla FSD Wins EU Countries’ Approval, Tesla Says, Rollout Awaits Commission",
+   "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQV1JhNlV3Wk1EUUt5YVVXWWVCWEJfVHNSWVpWcWszZGZYWXJMbFNSNnhNbWxzSUFKMk1xSWRUelRQODFGalF1OVFTMFlWT2I5RGhnUnF1T2JqWHJQTjNoRElQNEpfV2N3cDktcVlwR0xibEhwRGNBa2I3SEdDa0RFbnE3NXlWQzdwMzVLeW93TjNxZmtJLWl1ei0tV05wTXVzYndYWHlLa2hHYzAzbGc?oc=5",
+   "src": "eletric-vehicles.com",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "19:33"
+  },
+  {
+   "t": "EU Approves Tesla-Assisted Driving Across Europe | Latest Finance News",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNT01wWnNrODFyNDIwcjZMalljT3N2OTluejFwT1J4ajBaRmd2RDU2V1BmaGhWb1RKRTBpRzJxU09aeFdZcGVPdzRVdVRhTl9lTndLZlJrMTlLWXoxYUdwNEF2bUFEbEtMRDRjbUFFdGNTOE85dndDdXplYTdQSmFwWXBWbjlnbVJ6bG5FampjNmVaUWJNY3dscXQxeXF3T1U?oc=5",
+   "src": "Global Banking & Finance Review",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "19:42"
+  },
+  {
+   "t": "EU countries approve Tesla-assisted driving across Europe",
+   "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNnpVa3NRMGN3OUJpOHpVZGZIWDFSWTc2RXlDLUJ5Njl0emMyTnNQUlJSSWpsT3VxNjdDemw1MWZYNldCRWxMZXRCeUp1eEpiQnRyUzZkcjREcnlZQ1dNOVZQb0owNmEyQV9EWDhQbmZNM09KQ2U1NnhBeEVvazh1dGZFSWMwNi0zcHFFQ3lYVDNvaTRJcEtYZHNtcGV3Ym9pQVU5MHRWZ1dUWWVn?oc=5",
+   "src": "Reuters",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "19:47"
+  },
+  {
+   "t": "Tesla's assisted driving system wins EU-wide approval",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQWFRpSFA3bFhmUDQ0eVBvY3B5UFpJT2JyN1VWc0hsUWExbVVvdTZvQWxkb1FvWnczWDVSckRkMlVMNmVNZHJhWEN3dHBIanc2S3JTYWFvRlFNeUF5V2h0OGd2cmtyMG9WbUEyT28tdVp1TktSdS13cW1FeGlwelJMN3VlN05uRDR6UGl5Si1TR0dlN091ZkZxbHljU1Q?oc=5",
+   "src": "Yahoo Finance",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "19:49"
+  },
+  {
+   "t": "Tesla Says EU Countries Approve Assisted Driving; Shares Up Pre-Bell",
+   "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNTNMV0I0c0xEcnNzV2dDek9LaktheTVZbHFWelNxbGt0eER5RXVDR0dka3daVmowNjB4SDBRM2ZleWlLNEY5ZTZYdFhGbllEQmNVX3Zpa3J2cnZCZ2NEYXBab3hrZ1Fab09RZGZHOEd1cE5Lcm80bFVPOGdFTV9RdmdFUWpvVkQzN2VzVEhPWmNacFRvLVZvSS1JTXFXQ0VxdHFWakJoajBCRHo4TVIyMDBkVHZIUE1fUHV4WQ?oc=5",
+   "src": "marketscreener.com",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "19:53"
+  },
   {
    "t": "Tesla Soars 5% on FSD Expansion: Musk Says AI4 Cars Are “Capable of Being a Robotaxi”",
    "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUVVOUkhfQ2ZoTVVxaF9GN2dPVHB3VTNOb2xlRElZZmxJRmpCbFpDVURtdm9hTjZaNnFmN3Y1MzRGc09IM29tZTYzbzAzSThFdmF2NnEwdG9nYjE4TURhOWo5TTR5U1I3bkpuR296ZDRDVVc5R25DNmRveE1kQkw0V2JKYWpFWno4R0h6Rzg0OXhGeGJ1dFFB?oc=5",
@@ -167,7 +240,34 @@
    "rl": "해외",
    "region": "GL",
    "hm": "04:46"
+  },
+  {
+   "t": "Vancouver police ticket Tesla driver for lack of due care while apparently using FSD",
+   "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1VLUZxRmNoOXhoRExfYVVXNDQ5MlRqV1NZaEZQREFqNWdHMDdpcVotNzJtQjRxSEtRa2Yyb2x2RncwMmpnY042b2t5VFRvN3UxUC1McUk2R3FNd0lYdkF6X012dFBLVlRmTFRNVXBQQ0dMU2M4?oc=5",
+   "src": "Drive Tesla Canada",
+   "key": false,
+   "rl": "해외",
+   "region": "GL",
+   "hm": "05:33"
+  },
+  {
+   "t": "Tesla Share Price Surges After Sell-Off: FSD, China in Focus",
+   "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZTl4QS1hdnlYdE5SdllhSDR4a1V5T0pxTXBQMWgybS1TQWNSWW9TSkcxeklfUTZCdEJyMy0wdVZ6eFFPNTNJRGc0amF6dmFVdjJuRkRBc2FjM0xfSXFTYmFlTnhXSUVZOEJKWFJjS2o0LUN6RTREVVgzeEJDVjBEdnBHenBVQVR2Y2JsemlPSXhydHp5TjJqTnpTbU1yMHJwZzJFOUxNbDBwT0dSOTlxWVdvbDlrNTl0UXZJZF9YRQ?oc=5",
+   "src": "Univest",
+   "key": false,
+   "rl": "중국",
+   "region": "CN",
+   "hm": "14:08"
+  },
+  {
+   "t": "Tesla Faces Canada FSD Suit: 4 Models, 3 Hardware Types",
+   "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNaW14R2FFaUdKOUF6OGxicUdXTkZCdU50al9WSVN2RnJDeFBkZzRCUXdlWEw1VmY5QmY1dW9VYlM4MThjc2tTZENQNl9tWXBGcFU5RVo0UjBCa3ZtMDNzNFVNT0ROeXNQTENXSU5Jci1BUXNhS2JHT09PX3NxS19BNElQcU9OTTgzR0ppU1pKRm9RczhNbkI5ZEgwbjNtUzJpSjlR?oc=5",
+   "src": "shattered.io",
+   "key": false,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "15:36"
   }
  ],
- "news_n": 1
+ "news_n": 12
 }

@@ -324,6 +324,43 @@
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">05 · EU 표결</p>
+      {% if eu.result == 'passed' %}
+      <h2>EU 표결 결과 <span class="h-dd h-ok">가결</span></h2>
+      <p class="sec-sub">{{ fmt_day(eu.meeting, year=True) }} EU 자동차기술위원회(TCMV) 표결에서 가결됐습니다. EU 집행위가 결정을 채택하면 네덜란드 승인이 27개국 전체로 넓어지고, 국토부가 기댈 수 있는 근거도 그만큼 늘어납니다.</p>
+    </div>
+
+    <div class="eu card eu-done">
+      <div class="eu-res">
+        <span class="eu-res-tag">가결</span>
+        <p class="eu-res-t">{{ eu.result_title or "EU 회원국들이 테슬라 감독형 FSD(유럽 명칭 TAD)를 EU 27개국 전체로 넓히는 승인안에 찬성했습니다" }}</p>
+      </div>
+      <dl class="eu-facts">
+        {% for f in (eu.result_facts or [{"k":"표결일","v":fmt_day(eu.meeting, year=True)},{"k":"나라별 찬반","v":"공개 안 됨"}]) %}
+        <div><dt>{{ f.k }}</dt><dd>{{ f.v }}{% if f.note %}<small>{{ f.note }}</small>{% endif %}</dd></div>
+        {% endfor %}
+      </dl>
+      <details class="eu-ref">
+        <summary><span>참고 · 표결 전에 나라별로 밝힌 입장</span><em>실제 표결 결과 아님</em></summary>
+        <p class="eu-ref-note">국가별 찬반은 공개되지 않았습니다. 아래는 표결 전 보도로 확인된 각국 입장일 뿐, 실제로 누가 찬성 · 기권했는지와는 다를 수 있습니다.</p>
+        <ul class="eu-grid">
+          {% for c in eu.countries %}
+          <li><span class="ec st-{{ c.st }}{{ ' yes' if c.st in ['approved','declared','support'] else '' }}">
+            <span class="ec-c">{{ c.c }}</span><span class="ec-n">{{ c.n }}</span><span class="ec-p">{{ c.share }}%</span>
+          </span></li>
+          {% endfor %}
+        </ul>
+        <div class="eu-legend">
+          <span><i class="lg st-approved"></i>이미 인정(12)</span>
+          <span><i class="lg st-declared"></i>찬성 표명</span>
+          <span><i class="lg st-support"></i>지지 표명</span>
+          <span><i class="lg st-sideline"></i>유보</span>
+          <span><i class="lg st-unknown"></i>입장 미확인</span>
+        </div>
+        <p class="fine">가결 요건: 회원국 55%(15개국 이상) 찬성 + 찬성국 인구 합계 65% 이상. {{ eu.note }} 인구: {{ eu.pop_basis }}.</p>
+      </details>
+      <p class="fine eu-src">{{ srcs(eu.srcs) }}</p>
+    </div>
+      {% else %}
       <h2>EU 표결 계산기 <span class="h-dd mono" data-until="{{ eu.meeting }}">{% if eu.dday > 0 %}D-{{ eu.dday }}{% elif eu.dday == 0 %}D-DAY{% else %}종료{% endif %}</span></h2>
       <p class="sec-sub">{{ fmt_day(eu.meeting, year=True) }} EU 자동차기술위원회(TCMV). 가결되면 네덜란드 승인이 EU 27개국으로 넓어지고, 국토부가 기댈 수 있는 근거가 크게 늘어납니다. 나라를 눌러 시나리오를 바꿔 보세요.</p>
     </div>
@@ -366,6 +403,7 @@
       </div>
       <p class="fine">{{ eu.rule }}. {{ eu.note }} 인구: {{ eu.pop_basis }}. {{ srcs(eu.srcs) }}</p>
     </div>
+      {% endif %}
   </div>
 </section>
 

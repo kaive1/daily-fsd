@@ -75,7 +75,7 @@
 
   /* ── EU 표결 계산기 ── */
   var grid = $("#euGrid");
-  if (grid) {
+  if (grid && $("#euN")) {
     var chips = $$(".ec", grid);
     var total = chips.reduce(function (s, c) { return s + parseFloat(c.getAttribute("data-pop")); }, 0);
     var base = function (c) { var st = c.getAttribute("data-st"); return st === "approved" || st === "declared" || st === "support"; };

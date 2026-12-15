@@ -756,3 +756,36 @@ main { display: block; }
 .ft-sep { margin: 0 6px; color: rgba(255,255,255,.35); }
 .ft-contact a[href="/privacy/"] { border-bottom: 0; color: rgba(255,255,255,.7); }
 .ft-contact a[href="/privacy/"]:hover { color: #fff; }
+
+/* EU 표결 결과(가결 후) */
+.h-dd.h-ok { background: var(--green); }
+.eu-done { padding: 30px; }
+.eu-res { display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 14px; background: var(--green-soft); }
+.eu-res-tag { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 18px; border-radius: 12px; background: var(--green); color: #fff; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.eu-res-t { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.45; color: var(--ink); letter-spacing: -0.01em; }
+.eu-facts { margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.eu-facts > div { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line2); background: #fff; }
+.eu-facts dt { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+.eu-facts dd { margin: 6px 0 0; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.eu-facts dd small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; color: var(--mute); }
+.eu-ref { margin-top: 20px; border-top: 1px solid var(--line2); padding-top: 14px; }
+.eu-ref > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 700; color: var(--ink2); }
+.eu-ref > summary::-webkit-details-marker { display: none; }
+.eu-ref > summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; background: var(--alt); color: var(--sub); font-weight: 700; }
+.eu-ref[open] > summary::before { content: "−"; }
+.eu-ref > summary em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--red); background: #fdecee; padding: 3px 8px; border-radius: 6px; }
+.eu-ref-note { margin: 12px 0 0; font-size: 13.5px; color: var(--sub); line-height: 1.6; }
+.eu-ref .eu-grid { margin-top: 12px; }
+.eu-ref .ec { cursor: default; }
+.eu-ref .ec.yes { background: #5b5f66; border-color: #5b5f66; }
+.eu-src { margin-top: 14px; }
+@media (max-width: 860px) {
+  .eu-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .eu-done { padding: 20px 16px; }
+  .eu-res { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; }
+  .eu-res-tag { height: 40px; font-size: 19px; padding: 0 14px; }
+  .eu-res-t { font-size: 16px; }
+  .eu-facts dd { font-size: 15.5px; }
+}

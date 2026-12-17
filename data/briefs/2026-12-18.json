@@ -1,0 +1,169 @@
+{
+ "date": "2026-12-18",
+ "fresh": true,
+ "title": "공단 \"기술검토 진행 중, 도입 시점은 단정 어려워\"",
+ "body": "17일 보도에 따르면 교통안전공단은 7일 받은 보완자료를 검토하고 있으며, 국내 도입 시점은 단정하기 어렵다고 했습니다. 미국 결함조사 보고서는 기술 파악에 참고가 될 수 있고, 꼭 내야 하는 자료가 아니라고 보기는 어렵다는 취지로 답해 미국 자료가 여전히 변수입니다. 국토부 · 공단의 새 공식 발표나 추가 보완 요구는 확인되지 않아 예상 시점은 그대로 둡니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "뉴스웍스",
+   "u": "https://www.newsworks.co.kr/news/articleView.html?idxno=907170",
+   "d": "2026-12-17"
+  },
+  {
+   "pub": "블로터",
+   "u": "https://www.bloter.net/news/articleView.html?idxno=681595",
+   "d": "2026-12-17"
+  }
+ ],
+ "log": [
+  "국토부 · 교통안전공단의 새 공식 발표는 없었습니다. 공단이 '기술검토 중 · 도입 시점은 단정하기 어렵다'고 했고 미국 결함조사 자료를 필수가 아니라고 보기는 어렵다는 취지로 답했다는 17일 보도를 쟁점에 반영했습니다. 추가 보완 단계는 이미 예상에 들어 있어 분포는 그대로입니다.",
+  "EU 표결 결과를 집행위의 공식 기록(찬성 22 · 반대 0 · 기권 1 · 불참 4)으로 고쳤습니다. 나라 이름은 기록에 없어 회원국 표는 표결 전 입장 그대로 뒀습니다.",
+  "중국의 레벨2 주행보조 강제 국가표준 시행(2027년 1월 1일)을 일정에 넣고, 호주 · 뉴질랜드의 HW3용 v14 Lite 배포를 자주 묻는 질문에 반영했습니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 교통안전공단이 특례 절차에 따라 기술검토를 하고 있습니다. 공단은 국내 도로환경에서의 안전성과 법규 준수 여부를 중점적으로 보고 있으며, 도입 시점은 단정하기 어렵다고 밝혔습니다(17일 보도). 자료가 충분하면 시험장과 실제 도로에서 실차 검증을 거치며, 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "실차 검증 · 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "공단 보완자료 검토 의견",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-27",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.27 (일)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "UN R171 02 시리즈 국제 발효",
+   "short": "국제기준 발효",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": "2027-01-01",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "2027.01.01 (금)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "중국 레벨2 주행보조 강제 국가표준 시행 예정",
+   "short": "중국 L2 기준",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "w": "2027년 1월",
+   "when": "2027년 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "EU 집행위 이행결정 채택 · 공표",
+   "short": null,
+   "path": "C",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Tesla Brings FSD v14 Lite to Older Cars in Australia, New Zealand",
+   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPUzZNbEhZSFVGQlB0eEwwR2dSWjFhbDFZS3U2LTZDUHFNc042cGFkdTI4RHlxRFpjR1pWLWoxazNhUlZSeG5NbjBlZmxWYjhnOS1kSmtfWl9IVmZfQlNiQlZ1eC1yUV9LckFsVkN3LWdrY0ZxSjhxeGhMSmlhMzFPdEl3N2RVeXB0S2tCUEtCZmhmMTAzRUtFWnI3MzdyaEcxM1E?oc=5",
+   "src": "Electric Vehicles",
+   "key": false,
+   "rl": "해외",
+   "region": "GL",
+   "hm": "05:48"
+  }
+ ],
+ "news_n": 1
+}

@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-19",
+ "fresh": true,
+ "title": "특례 심사 새 발표 없음, DCAS 법안은 국회 소위 단계",
+ "body": "18일까지 국토부 · 교통안전공단의 새 공식 발표나 추가 보완 요구는 확인되지 않았습니다. 운전자제어보조장치(DCAS)를 다루는 자동차관리법 개정안은 11월 18일 국토교통위원회 소위원회에 넘어가 있고, 18일 원주시의회가 이 법안의 조속한 심사와 국제기준(UN R171 02 시리즈)의 국내 반영을 국회 · 국토부에 건의했습니다. 특례 심사의 단계를 바꾸는 사실은 아니어서 예상 시점은 그대로 둡니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "뉴스핌",
+   "u": "https://www.newspim.com/news/view/20261218000654",
+   "d": "2026-12-18"
+  },
+  {
+   "pub": "강원도민일보",
+   "u": "https://www.kado.net/news/articleView.html?idxno=2092460",
+   "d": "2026-12-18"
+  },
+  {
+   "pub": "데이터팝콘(국회 회의록 인용)",
+   "u": "https://assembly.datapopcorn.ai/minutes/57794/",
+   "d": "2026-11-18"
+  }
+ ],
+ "log": [
+  "국토부 · 교통안전공단의 새 공식 발표나 추가 보완 요구는 확인되지 않아 분포는 그대로입니다.",
+  "DCAS를 담은 자동차관리법 개정안의 위치를 '위원회 심사 대기'에서 '소위원회 회부(11월 18일)'로 고치고, 원주시의회의 조속 심사 · 국제기준 반영 건의(12월 18일)를 반영했습니다.",
+  "EU 전역 효력은 집행위 결정 뒤 번역 · 관보 게재 · 네덜란드 승인서 변경까지 끝나야 생긴다는 RDW 설명을 넣었습니다. 예상에 넣어 둔 '1월 결정' 일정과 어긋나지 않습니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 교통안전공단이 특례 절차에 따라 기술검토를 하고 있습니다. 공단은 국내 도로환경에서의 안전성과 법규 준수 여부를 중점적으로 보고 있으며, 도입 시점은 단정하기 어렵다고 밝혔습니다(17일 보도). 자료가 충분하면 시험장과 실제 도로에서 실차 검증을 거치며, 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "실차 검증 · 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "공단 보완자료 검토 의견",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-27",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.27 (일)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "UN R171 02 시리즈 국제 발효",
+   "short": "국제기준 발효",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": "2027-01-01",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "2027.01.01 (금)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "중국 레벨2 주행보조 강제 국가표준 시행 예정",
+   "short": "중국 L2 기준",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "w": "2027년 1월",
+   "when": "2027년 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "EU 집행위 이행결정 채택 · 공표",
+   "short": null,
+   "path": "C",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Tesla Releases FSD V14 Lite in Australia & New Zealand",
+   "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNa2pLNVlrVGl2d0h5aV8tRDZlMWtmVngyZHF3Q1FrdUVGREpHeTdNVzBOcjBmU3FxTUNTZ0w1UG53QW11QTMxZFhCUnd6S0tuVC1zVXFUaGw0d19PS0tyY0tUY2dNTklmU1VBeE1mbUNJOUtYV0JwTGRGbVlaZkhkXzZJVHFHSTRjWEdUWHQ0T2JKT2t6T3c?oc=5",
+   "src": "Not a Tesla App",
+   "key": false,
+   "rl": "해외",
+   "region": "GL",
+   "hm": "01:56"
+  }
+ ],
+ "news_n": 1
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예상 시점과 확률은 이렇게 계산합니다 | Daily FSD</title>
+<meta name="description" content="Daily FSD가 매일 아침 예상 시점 분포를 만드는 방법, 무엇을 보고 언제 조정하는지, 숫자를 읽을 때 주의할 점을 공개합니다.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://teslawhen.com/guide/how-we-estimate/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daily FSD">
+<meta property="og:title" content="예상 시점과 확률은 이렇게 계산합니다 | Daily FSD">
+<meta property="og:description" content="Daily FSD가 매일 아침 예상 시점 분포를 만드는 방법, 무엇을 보고 언제 조정하는지, 숫자를 읽을 때 주의할 점을 공개합니다.">
+<meta property="og:url" content="https://teslawhen.com/guide/how-we-estimate/">
+<meta property="og:image" content="https://teslawhen.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tesla When">
+<meta name="application-name" content="Tesla When">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
+<link rel="alternate" type="application/rss+xml" title="Daily FSD 브리핑" href="/feed.xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/app.css?v=202612202310">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "예상 시점과 확률은 이렇게 계산합니다", "description": "Daily FSD가 매일 아침 예상 시점 분포를 만드는 방법, 무엇을 보고 언제 조정하는지, 숫자를 읽을 때 주의할 점을 공개합니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": "https://teslawhen.com/guide/how-we-estimate/", "author": {"@type": "Organization", "name": "Daily FSD", "url": "https://teslawhen.com/about/"}, "publisher": {"@type": "Organization", "name": "Daily FSD"}}</script><meta name="naver-site-verification" content="38d21d6ea03bc3b4c8a068f59557862172113a9c"><meta name="google-adsense-account" content="ca-pub-7034922126121462">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7034922126121462" crossorigin="anonymous"></script></head>
+<body class="sub">
+
+<header class="nav solid" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="Daily FSD 홈">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L27 28 H21.5 L16 15.5 L10.5 28 H5 Z" fill="currentColor"/><rect x="14.6" y="20" width="2.8" height="8" rx="1.4" fill="#e31937"/></svg>
+      <span class="word">DAILY FSD</span>
+    </a>
+    <button type="button" class="nav-app" id="appBtn" hidden aria-label="홈 화면에 앱으로 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 16v2.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>앱 설치</button>
+    <a class="nav-cta" href="/#verdict">전망 보기</a>
+    <nav class="links" aria-label="메뉴">
+      <a href="/">트래커</a>
+      <a href="/brief/">날짜별 브리핑</a>
+      <a href="/guide/">가이드</a>
+      <a href="/#schedule">일정</a>
+      <a href="/#eu">EU 표결</a>
+      <a href="/#news">뉴스</a>
+      <a href="/#verdict" class="cta">전망</a>
+    </nav>
+  </div>
+</header>
+
+<main class="sub-main">
+<article class="brief-page guide">
+  <div class="wrap narrow">
+    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><a href="/guide/">가이드</a><span>›</span><b>방법론</b></nav>
+    <header class="bp-head">
+      <span class="g-cat">방법론</span>
+      <h1>예상 시점과 확률은 이렇게 계산합니다</h1>
+      <p class="bp-lede">Daily FSD가 매일 아침 예상 시점 분포를 만드는 방법, 무엇을 보고 언제 조정하는지, 숫자를 읽을 때 주의할 점을 공개합니다.</p>
+      <p class="g-meta">처음 쓴 날 2026.12.20 (일) · 최신 데이터 반영 12.20 (일) · 약 3분</p>
+    </header>
+    <div class="doc">
+<div class="callout">
+  <b>한 줄 요약</b>
+  <p>공식 일정이 없는 남은 단계마다 걸릴 기간을 근거와 함께 추정하고, 이를 더해 분기별 확률로 나타냅니다. 매일 아침 새로 확인된 사실이 있을 때만 정해 둔 기준에 따라 숫자를 움직이고, 바꾼 이유를 기록으로 남깁니다.</p>
+</div>
+
+<h2>왜 날짜 하나가 아니라 확률인가</h2>
+<p>국토교통부는 심사 일정을 공개하지 않고, 테슬라도 국내 배포 시점을 밝힌 적이 없습니다. 이런 상황에서 "언제 된다"고 날짜 하나를 찍으면 틀릴 수밖에 없고, 틀린 이유도 설명하기 어렵습니다. 그래서 이 사이트는 가능한 시점을 분기 단위로 나누고, 각 구간에 얼마나 무게를 두는지를 확률로 보여 줍니다. 확률이 높을수록 지금 알려진 사실로 볼 때 그 구간일 가능성이 크다는 뜻이지, 그때 된다는 약속은 아닙니다.</p>
+
+<h2>1. 남은 단계를 쪼갭니다</h2>
+<p>가장 빠른 길인 국토부 기술특례를 기준으로, 승인과 배포까지 남은 일을 단계별로 나누고 각각의 기간을 추정합니다. 12.20 (일) 기준은 다음과 같습니다.</p>
+<table class="tbl">
+  <thead><tr><th>남은 단계</th><th>추정 소요</th></tr></thead>
+  <tbody><tr><td>미국 자료 관련 추가 보완</td><td>1~2개월</td></tr><tr><td>공단 기술검토 · 정규 심의</td><td>3~4개월</td></tr><tr><td>시험장 · 실도로 실차 검증 · 이행조건 협의</td><td>2~3개월</td></tr><tr><td>한국용 빌드 배포</td><td>약 1개월</td></tr></tbody>
+</table>
+
+<h2>2. 기간마다 근거를 붙입니다</h2>
+<ul>
+  <li><b>국내 절차의 통상 기간</b> — 서류 보완 요구는 15일 기한이 붙었고, 실제로 보완 요구부터 재제출까지 17일이 걸렸습니다. 심의 후 장관 보고는 원칙적으로 15일 안입니다.</li>
+  <li><b>해외 선례</b> — 네덜란드 RDW는 18개월 넘게 평가했고, EU에서는 회원국 표결 뒤 집행위 결정까지 약 7주가 걸린 선례(BMW)가 있습니다.</li>
+  <li><b>공식 발언</b> — 장관과 국토부, 교통안전공단이 밝힌 검토 방향(미국 사고 조사 자료 요구, 실차 검증 방침 등)을 단계 설계에 반영합니다.</li>
+</ul>
+
+<h2>3. 분기별 확률로 나타냅니다</h2>
+<p>단계별 기간을 더하면 빠르면 언제, 늦으면 언제라는 범위가 나옵니다. 여기에 승인이 반려되거나 정식 법제화(DCAS)로 넘어가는 경우를 '2028년 하반기 이후'에 담아, 전체 합이 100%가 되도록 나눕니다. 12.20 (일) 분포는 다음과 같습니다.</p>
+<table class="tbl">
+  <thead><tr><th>구간</th><th>확률</th></tr></thead>
+  <tbody><tr class=""><td>2027년 1분기 <span class="muted">1~3월</span></td><td><span class="bar" style="--w: 17.5%"></span><b>7%</b></td></tr><tr class=""><td>2027년 2분기 <span class="muted">4~6월</span></td><td><span class="bar" style="--w: 52.5%"></span><b>21%</b></td></tr><tr class="is-now"><td>2027년 3분기 <span class="muted">7~9월</span></td><td><span class="bar" style="--w: 80.0%"></span><b>32%</b></td></tr><tr class=""><td>2027년 4분기 <span class="muted">10~12월</span></td><td><span class="bar" style="--w: 50.0%"></span><b>20%</b></td></tr><tr class=""><td>2028년 상반기 <span class="muted">1~6월</span></td><td><span class="bar" style="--w: 25.0%"></span><b>10%</b></td></tr><tr class=""><td>2028년 하반기 이후 <span class="muted">또는 불허</span></td><td><span class="bar" style="--w: 25.0%"></span><b>10%</b></td></tr></tbody>
+</table>
+<p>가장 큰 구간이 '가장 유력한 시점'이 되고, 2027년 네 분기를 더한 값이 '2027년 안 허용 확률'(80%)입니다. 신뢰도는 지금 '중간'으로 표시하고 있습니다.</p>
+
+<h2>4. 매일 아침, 정해 둔 기준대로만 움직입니다</h2>
+<p>숫자가 기분에 따라 오르내리지 않도록 어떤 사건이 나오면 어느 쪽으로 얼마나 움직일지 미리 정해 두었습니다.</p>
+<table class="tbl">
+  <thead><tr><th>사건</th><th>조정</th></tr></thead>
+  <tbody>
+    <tr><td>공단 정밀 검토 착수 · 심의위원회 개최 공개</td><td>앞쪽 구간 +5~10%p</td></tr>
+    <tr><td>추가 보완 요구 · 자료 공방</td><td>뒤쪽으로 1~2개월 이동</td></tr>
+    <tr><td>EU 회원국 표결 가결</td><td>2027년 상 · 중반 구간 +5%p 안팎</td></tr>
+    <tr><td>EU 부결 · 재연기</td><td>2028년 이후 구간 +5~10%p</td></tr>
+    <tr><td>미국 NHTSA 리콜 결정</td><td>뒤쪽으로 이동, 신뢰도 하향</td></tr>
+    <tr><td>국토부 조건부 승인 발표</td><td>배포 구간에 확률 집중</td></tr>
+    <tr><td>특례 반려</td><td>정식 법제화 기준으로 재산정, 2028년 이후 중심</td></tr>
+  </tbody>
+</table>
+<p>새로 확인된 사실이 없는 날은 분포를 그대로 두고 '예상 변동 없음'으로 기록합니다. 실제로 첫 공개일(2026.12.12 (토))에는 2027년 3분기 30%, 2027년 안 75%였고, 12월 15일 EU 표결 가결을 반영한 뒤 2026.12.20 (일) 현재 32%, 80%입니다. 날짜별 변화는 <a href="/brief/">날짜별 브리핑</a>에서 하루씩 확인할 수 있습니다.</p>
+
+<h2>5. 무엇을 보고 확인하나</h2>
+<ul>
+  <li><b>국내 특례 심사</b> — 국토교통부 보도자료(정책브리핑), 주요 언론의 단독 보도</li>
+  <li><b>국내 법령</b> — 국회 의안정보(자동차관리법 개정안), 국토부 입법예고</li>
+  <li><b>국제기준</b> — UNECE WP.29, UN R171 02 시리즈 발효 공고</li>
+  <li><b>EU</b> — 자동차기술위원회 표결 결과, 네덜란드 RDW 공지, 회원국 교통부 발표</li>
+  <li><b>중국 · 일본 · 미국</b> — 테슬라 배포 범위, 일본 국토교통성 자료, 미국 NHTSA 조사 진행</li>
+</ul>
+<p>뉴스는 매일 아침 국내외 기사를 자동으로 모으고, 그중 심사나 일정에 영향을 주는 사실만 골라 반영합니다.</p>
+
+<h2>6. 지키는 원칙</h2>
+<ul>
+  <li>출처로 확인된 사실만 씁니다. 보도마다 내용이 다르면 다르다고 적습니다.</li>
+  <li>사실과 추정을 구분하고, 추정에는 근거를 붙입니다.</li>
+  <li>테슬라 쪽이든 정부 쪽이든 한쪽 입장을 대변하지 않습니다.</li>
+  <li>기사 문장을 그대로 옮기지 않고 요약해서 쓰며, 원문 링크를 남깁니다.</li>
+  <li>틀린 내용은 확인되는 대로 고치고, 고친 사실을 그날 브리핑에 적습니다.</li>
+</ul>
+
+<h2>읽을 때 주의할 점</h2>
+<p>이 확률은 공식 수치가 아니라 공개된 자료를 바탕으로 한 추정입니다. 중고차 구매나 FSD 옵션 구매, 투자 판단의 근거로 쓰지 마세요. 숫자보다 "무엇이 나오면 앞당겨지고, 무엇이 나오면 늦춰지는가"를 함께 보는 것이 더 쓸모 있습니다. 앞당기는 신호와 늦추는 신호는 트래커의 <a href="/#verdict">전망</a>에 정리해 두었습니다.</p>
+    </div>
+
+    <section class="g-refs">
+      <h2>참고 자료</h2>
+      <ol>
+        <li><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790094" target="_blank" rel="noopener nofollow">[참고] 테슬라 FSD 특례 신청, 자료 보완 필요</a> <span>국토교통부 · 정책브리핑 · 2026.11.20</span></li>
+        <li><a href="https://www.bloter.net/news/articleView.html?idxno=680598" target="_blank" rel="noopener nofollow">[단독] 테슬라, 국내 FSD 특례에 200쪽분량 유럽 보고서 낸다</a> <span>블로터 · 2026.12.07</span></li>
+        <li><a href="https://x.com/tpgoebel/status/2129595880248365156" target="_blank" rel="noopener nofollow">FSD in the EU — the final steps (BMW 선례 약 7주)</a> <span>X · 2026.12.07</span></li>
+        <li><a href="https://www.newstong.co.kr/view3.aspx?seq=14878336" target="_blank" rel="noopener nofollow">[일문일답] 국토장관 &#34;중국산 테슬라 FSD, 자료 받아야 안전성 검토&#34;</a> <span>연합뉴스(뉴스통 전재) · 2026.12.13</span></li>
+        <li><a href="https://www.newspim.com/news/view/20261216001180" target="_blank" rel="noopener nofollow">국토부, 중국산 테슬라 FSD에 &#34;국내 도로환경 안전성 확보해야&#34;</a> <span>뉴스핌 · 2026.12.16</span></li>
+      </ol>
+    </section>
+
+    <aside class="g-cta">
+      <div>
+        <b>오늘 기준 상황은 트래커에서</b>
+        <p>교통안전공단 기술검토 · 가장 유력한 시점 2027년 3분기 32% · 매일 아침 갱신</p>
+      </div>
+      <a class="btn btn-solid" href="/">트래커 보기</a>
+    </aside>
+
+    <section class="g-more">
+      <h2>다른 가이드</h2>
+      <ul class="g-list">
+        <li><a href="/guide/why-china-made/"><span class="g-cat sm">기초</span><b>중국산 테슬라는 왜 한국에서 FSD를 못 쓸까</b><span class="g-desc">같은 모델 Y인데 미국산은 되고 중국산은 안 되는 이유를 한·미 FTA, 국내 자동차 안전기준, 남은 세 갈래 길 순서로 정리했습니다.</span></a></li>
+        <li><a href="/guide/exemption-process/"><span class="g-cat sm">절차</span><b>국토부 기술특례 심사, 7단계로 이해하기</b><span class="g-desc">테슬라가 2026년 10월 낸 기술특례 신청이 어떤 절차를 거치는지, 지금 어디쯤인지, 남은 단계에 얼마나 걸릴지를 정리했습니다.</span></a></li>
+        <li><a href="/guide/check-my-tesla/"><span class="g-cat sm">내 차</span><b>내 테슬라는 중국산일까? 생산지와 HW3·HW4 확인하는 법</b><span class="g-desc">차대번호 앞 세 자리로 생산 공장을, 차량 화면 메뉴로 FSD 컴퓨터(HW3·HW4)를 확인하는 방법과 조합별 FSD 전망을 정리했습니다.</span></a></li>
+        <li><a href="/guide/un-r171-dcas/"><span class="g-cat sm">국제기준</span><b>UN R171(DCAS)이란? 국제기준과 국내 제도화 일정</b><span class="g-desc">운전자제어보조시스템 국제기준 UN R171의 01·02 시리즈가 무엇을 허용하는지, 한국은 언제 어떻게 반영하려는지 정리했습니다.</span></a></li>
+      </ul>
+    </section>
+  </div>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="brand light" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L27 28 H21.5 L16 15.5 L10.5 28 H5 Z" fill="currentColor"/><rect x="14.6" y="20" width="2.8" height="8" rx="1.4" fill="#e31937"/></svg><span class="word">DAILY FSD</span></a>
+      <div class="share">
+        <button type="button" class="btn btn-line sm" id="shareBtn">공유하기</button>
+        <button type="button" class="btn btn-line sm" id="copyBtn">링크 복사</button>
+        <a class="btn btn-line sm" href="/feed.xml">RSS</a>
+      </div>
+    </div>
+    <p class="ft-note">공개 보도와 공공 자료를 바탕으로 매일 정리하는 비공식 트래커입니다. 테슬라, 국토교통부, 한국교통안전공단과 관련이 없으며, 예상 시점과 확률은 공식 발표가 아닌 추정입니다. 구매 · 투자 판단의 근거로 쓰지 마세요.</p>
+    <p class="ft-links"><a href="/about/">소개</a><a href="/guide/">가이드</a><a href="/guide/faq/">자주 묻는 질문</a><a href="/guide/how-we-estimate/">예상 계산 방법</a><a href="/brief/">날짜별 브리핑</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></p>
+    <p class="ft-contact">문의 · 협의 <a href="mailto:help@teslawhen.com">help@teslawhen.com</a> <span class="ft-sep">·</span> <a href="/privacy/">개인정보처리방침</a></p>
+    <p class="ft-meta">마지막 빌드 2026.12.20 23:10 KST</p>
+  </div>
+</footer>
+
+<div class="appsheet" id="appSheet" hidden>
+  <div class="as-back" data-close></div>
+  <div class="as-card" role="dialog" aria-modal="true" aria-labelledby="asTitle">
+    <img class="as-ico" src="/icon-192.png" alt="" width="48" height="48">
+    <h3 id="asTitle">홈 화면에 Tesla When 추가</h3>
+    <p class="as-sub">앱처럼 바로 열리고, 매일 아침 갱신된 내용을 한 번에 볼 수 있어요.</p>
+    <ol class="as-steps" id="asSteps"></ol>
+    <a class="as-btn" id="asExt" href="#" hidden>기본 브라우저로 열기</a>
+    <button type="button" class="as-close" data-close>닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.__FSD__ = {"anchors": {"applied": "2026-10-22", "returned": "2026-11-20", "resubmitted": "2026-12-07"}, "times": ["07:00"]};</script>
+<script src="/assets/app.js?v=202612202310" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aee6747254b94d3c8846d5354dd82b10"}'></script></body>
+</html>

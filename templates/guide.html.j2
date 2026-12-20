@@ -1,0 +1,49 @@
+{% extends "_layout.html.j2" %}
+{% block title %}{{ g.title }} | Daily FSD{% endblock %}
+{% block description %}{{ g.desc }}{% endblock %}
+{% block path %}{{ g.url }}{% endblock %}
+{% block ld %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Article", "headline": g.title, "description": g.desc, "inLanguage": "ko-KR", "datePublished": g.published, "dateModified": today.isoformat(), "mainEntityOfPage": cfg.site_url ~ g.url, "author": {"@type": "Organization", "name": "Daily FSD", "url": cfg.site_url ~ "/about/"}, "publisher": {"@type": "Organization", "name": "Daily FSD"}} | tojson_safe | safe }}</script>{% endblock %}
+{% block body %}
+<article class="brief-page guide">
+  <div class="wrap narrow">
+    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><a href="/guide/">가이드</a><span>›</span><b>{{ g.cat }}</b></nav>
+    <header class="bp-head">
+      <span class="g-cat">{{ g.cat }}</span>
+      <h1>{{ g.h1 }}</h1>
+      <p class="bp-lede">{{ g.desc }}</p>
+      <p class="g-meta">처음 쓴 날 {{ fmt_day(g.published, year=True) }} · 최신 데이터 반영 {{ analysis_label }} · 약 {{ g.minutes }}분</p>
+    </header>
+    <div class="doc">
+{{ g.body | safe }}
+    </div>
+
+    {% if g.refs %}
+    <section class="g-refs">
+      <h2>참고 자료</h2>
+      <ol>
+      {% for r in g.refs %}
+        <li><a href="{{ r.u }}" target="_blank" rel="noopener nofollow">{{ r.t }}</a> <span>{{ r.pub }}{% if r.d %} · {{ r.d | replace('-', '.') }}{% endif %}</span></li>
+      {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    <aside class="g-cta">
+      <div>
+        <b>오늘 기준 상황은 트래커에서</b>
+        <p>{{ st.status.stage }} · 가장 유력한 시점 {{ head.l }} {{ head.p }}% · 매일 아침 갱신</p>
+      </div>
+      <a class="btn btn-solid" href="/">트래커 보기</a>
+    </aside>
+
+    <section class="g-more">
+      <h2>다른 가이드</h2>
+      <ul class="g-list">
+      {% for r in g.related %}
+        <li><a href="{{ r.url }}"><span class="g-cat sm">{{ r.cat }}</span><b>{{ r.title }}</b><span class="g-desc">{{ r.desc }}</span></a></li>
+      {% endfor %}
+      </ul>
+    </section>
+  </div>
+</article>
+{% endblock %}

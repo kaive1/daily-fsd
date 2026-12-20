@@ -1,0 +1,27 @@
+{% extends "_layout.html.j2" %}
+{% block title %}가이드 — 중국산 테슬라 FSD 한눈에 이해하기 | Daily FSD{% endblock %}
+{% block description %}중국산 테슬라 FSD가 왜 막혀 있는지, 기술특례 절차와 국제기준, 유럽 승인 과정, 내 차 확인법, 예상 시점 계산 방법까지 배경 설명을 모았습니다.{% endblock %}
+{% block path %}/guide/{% endblock %}
+{% block body %}
+<section class="brief-page">
+  <div class="wrap narrow">
+    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><b>가이드</b></nav>
+    <header class="bp-head">
+      <h1>가이드</h1>
+      <p class="bp-lede">매일 바뀌는 소식을 이해하는 데 필요한 배경을 정리했습니다. 날짜와 숫자는 매일 아침 트래커 데이터로 다시 쓰입니다.</p>
+    </header>
+    <ul class="g-list big">
+    {% for r in guides %}
+      <li><a href="{{ r.url }}"><span class="g-cat sm">{{ r.cat }}</span><b>{{ r.title }}</b><span class="g-desc">{{ r.desc }}</span><span class="g-min">약 {{ r.minutes }}분</span></a></li>
+    {% endfor %}
+    </ul>
+    <aside class="g-cta">
+      <div>
+        <b>매일 무엇이 바뀌었는지는</b>
+        <p>날짜별 브리핑에 하루 한 장씩 기록합니다 · {{ brief_count }}일째</p>
+      </div>
+      <a class="btn btn-solid" href="/brief/">날짜별 브리핑</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

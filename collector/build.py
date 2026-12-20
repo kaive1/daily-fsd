@@ -230,6 +230,10 @@ def main() -> None:
     ctx["brief_count"] = len(snaps)
     ctx["briefs_all"] = list(reversed(snaps))
 
+    # 가이드 · 소개 · 문의(홈보다 먼저 만들어 가이드 목록을 홈에 넘김)
+    import pages
+    extra_urls = pages.build(ctx, env, SITE)
+
     (SITE / "index.html").write_text(env.get_template("index.html.j2").render(**ctx), encoding="utf-8")
 
     # 화면 스크립트용 데이터
@@ -249,6 +253,7 @@ def main() -> None:
     urls = [f'  <url><loc>{base}/</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
             f'  <url><loc>{base}/brief/</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>']
     urls.append(f'  <url><loc>{base}/privacy/</loc><priority>0.2</priority></url>')
+    urls += [f'  <url><loc>{base}{u["loc"]}</loc><lastmod>{today.isoformat()}</lastmod><priority>{u["pri"]}</priority></url>' for u in extra_urls]
     urls += [f'  <url><loc>{base}/brief/{b["date"]}/</loc><lastmod>{b["date"]}</lastmod><priority>0.6</priority></url>' for b in snaps]
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

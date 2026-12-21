@@ -852,3 +852,27 @@ main { display: block; }
 }
 .faq-more { margin-top: 18px; font-size: 14.5px; font-weight: 600; }
 .faq-more a { color: var(--blue); text-decoration: none; }
+
+/* 예상 추이 차트(드래그 · 마우스로 값 보기) */
+.vt-chart { position: relative; }
+.vt-plot { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: crosshair; }
+.vt-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vt-ax { fill: rgba(255,255,255,.55); font-size: 12px; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.vt-end { font-size: 14px; font-weight: 800; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.vt-end.w { fill: #fff; }
+.vt-end.r { fill: #ff5a6b; }
+.vt-tip { position: absolute; top: 4px; z-index: 2; min-width: 168px; padding: 11px 13px; border-radius: 12px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); pointer-events: none; font-size: 13.5px; line-height: 1.5; }
+.vt-tip .vt-d { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--sub); }
+.vt-r { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.vt-r + .vt-r { margin-top: 3px; }
+.vt-r strong { margin-left: auto; padding-left: 12px; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.vt-r em { font-style: normal; font-size: 12px; font-weight: 700; }
+.vt-r em.up { color: var(--green); }
+.vt-r em.dn { color: var(--red); }
+.vt-tip i, .vt-legend i { display: inline-block; flex: none; width: 14px; height: 4px; border-radius: 2px; }
+.vt-tip i.w { background: #171a20; }
+.vt-tip i.r, .vt-legend i.r { background: #e31937; }
+.vt-legend i.w { background: #fff; }
+.vt-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 13.5px; color: rgba(255,255,255,.72); }
+.vt-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.vt-hint { margin: 6px 0 0; font-size: 12.5px; color: rgba(255,255,255,.42); }

@@ -214,30 +214,116 @@
     fetch("/data/fsd.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
       var h = d.history || [];
       if (h.length < 3) return;
-      var W = 1000, H = 220, L = 40, R = 16, T = 16, B = 30;
-      var x = function (i) { return L + (W - L - R) * (h.length === 1 ? 0.5 : i / (h.length - 1)); };
-      var y = function (v) { return T + (H - T - B) * (1 - v / 100); };
-      var line = function (key) { return h.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[key]).toFixed(1); }).join(" "); };
-      var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="예상 추이">';
-      [0, 25, 50, 75, 100].forEach(function (v) {
-        s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#262a30" stroke-width="1"/>';
-        s += '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" fill="rgba(255,255,255,.4)" font-size="11" text-anchor="end">' + v + "%</text>";
-      });
-      var step = Math.max(1, Math.ceil(h.length / 8));
-      h.forEach(function (p, i) {
-        if (i % step === 0 || i === h.length - 1) {
-          var dd = p.d.split("-");
-          s += '<text x="' + x(i) + '" y="' + (H - 8) + '" fill="rgba(255,255,255,.4)" font-size="11" text-anchor="middle">' + (+dd[1]) + "." + (+dd[2]) + "</text>";
-        }
-      });
-      s += '<path d="' + line("in2027") + '" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>';
-      s += '<path d="' + line("hp") + '" fill="none" stroke="#e31937" stroke-width="2.5" stroke-linejoin="round"/>';
+      var NS = "http://www.w3.org/2000/svg";
+      var WD = ["일", "월", "화", "수", "목", "금", "토"];
+      var headName = function (k) {
+        var m = /^(\d{4})(Q(\d)|H(\d)(\+?))$/.exec(k || "");
+        if (!m) return "최유력 구간";
+        if (m[3]) return m[1] + "년 " + m[3] + "분기";
+        return m[1] + "년 " + (m[4] === "1" ? "상반기" : m[5] ? "하반기 이후" : "하반기");
+      };
+      var dayName = function (s) {
+        var p = s.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
+        return (+p[1]) + "월 " + (+p[2]) + "일 (" + WD[dt.getDay()] + ")";
+      };
+      var esc = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
       var last = h[h.length - 1];
-      s += '<circle cx="' + x(h.length - 1) + '" cy="' + y(last.in2027) + '" r="4" fill="#fff"/>';
-      s += '<circle cx="' + x(h.length - 1) + '" cy="' + y(last.hp) + '" r="4" fill="#e31937"/>';
-      s += "</svg>";
-      s += '<div style="display:flex;gap:16px;margin-top:8px;font-size:12.5px;color:rgba(255,255,255,.6)"><span><i style="display:inline-block;width:14px;height:3px;background:#fff;vertical-align:middle;margin-right:6px"></i>2027년 안 허용 확률</span><span><i style="display:inline-block;width:14px;height:3px;background:#e31937;vertical-align:middle;margin-right:6px"></i>최유력 구간 확률</span></div>';
-      vt.innerHTML = s;
+      vt.innerHTML =
+        '<div class="vt-plot"></div>' +
+        '<div class="vt-tip" hidden></div>' +
+        '<div class="vt-legend"><span><i class="w"></i>2027년 안 허용 확률</span><span><i class="r"></i>최유력 구간 확률 · 지금 ' + esc(headName(last.head)) + '</span></div>' +
+        '<p class="vt-hint">' + (window.matchMedia("(hover: hover)").matches ? "그래프 위에 마우스를 올리면 날짜별 값이 나옵니다" : "그래프를 누른 채 옆으로 움직이면 날짜별 값이 나옵니다") + "</p>";
+      var plot = $(".vt-plot", vt), tip = $(".vt-tip", vt);
+      var sel = -1, geo = null;
+      var el = function (tag, attrs, parent) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      };
+      var draw = function () {
+        var W = Math.max(280, plot.clientWidth), small = W < 560;
+        var H = small ? 230 : 270, L = 44, R = small ? 46 : 54, T = 16, B = 34;
+        var pw = W - L - R, ph = H - T - B;
+        var x = function (i) { return L + pw * (i / (h.length - 1)); };
+        var y = function (v) { return T + ph * (1 - v / 100); };
+        plot.innerHTML = "";
+        var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "예상 추이 — 2027년 안 허용 확률 " + last.in2027 + "%, 최유력 구간 확률 " + last.hp + "%" }, plot);
+        [0, 25, 50, 75, 100].forEach(function (v) {
+          el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "#3a3e46" : "#262a30", "stroke-width": 1 }, svg);
+          el("text", { x: L - 10, y: y(v) + 4, "text-anchor": "end", "class": "vt-ax" }, svg).textContent = v + "%";
+        });
+        var maxT = Math.max(2, Math.floor(pw / (small ? 58 : 72)));
+        var step = Math.max(1, Math.ceil((h.length - 1) / (maxT - 1)));
+        h.forEach(function (p, i) {
+          var isLast = i === h.length - 1;
+          if (i % step !== 0 && !isLast) return;
+          if (!isLast && (h.length - 1 - i) < step * 0.6) return;
+          var dd = p.d.split("-");
+          el("text", { x: x(i), y: H - 10, "text-anchor": isLast ? "end" : (i === 0 ? "start" : "middle"), "class": "vt-ax" }, svg).textContent = (+dd[1]) + "." + (+dd[2]);
+        });
+        var path = function (key) { return h.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[key]).toFixed(1); }).join(" "); };
+        el("path", { d: path("in2027"), fill: "none", stroke: "#fff", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+        el("path", { d: path("hp"), fill: "none", stroke: "#e31937", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+        // 끝 값 표시
+        var ya = y(last.in2027), yb = y(last.hp);
+        if (Math.abs(ya - yb) < 18) { var mid = (ya + yb) / 2; ya = mid - 9; yb = mid + 9; }
+        el("circle", { cx: x(h.length - 1), cy: y(last.in2027), r: 4.5, fill: "#fff" }, svg);
+        el("circle", { cx: x(h.length - 1), cy: y(last.hp), r: 4.5, fill: "#e31937" }, svg);
+        el("text", { x: x(h.length - 1) + 9, y: ya + 5, "class": "vt-end w" }, svg).textContent = last.in2027 + "%";
+        el("text", { x: x(h.length - 1) + 9, y: yb + 5, "class": "vt-end r" }, svg).textContent = last.hp + "%";
+        // 선택 표시(가이드선 · 점)
+        var g = el("g", { "class": "vt-sel", visibility: "hidden" }, svg);
+        var guide = el("line", { y1: T, y2: T + ph, stroke: "rgba(255,255,255,.35)", "stroke-width": 1, "stroke-dasharray": "3 4" }, g);
+        var ca = el("circle", { r: 7, fill: "#fff", stroke: "#15171b", "stroke-width": 3 }, g);
+        var cb = el("circle", { r: 7, fill: "#e31937", stroke: "#15171b", "stroke-width": 3 }, g);
+        el("rect", { x: L - 8, y: 0, width: pw + 16, height: H, fill: "transparent", "class": "vt-hit" }, svg);
+        geo = { svg: svg, g: g, guide: guide, ca: ca, cb: cb, x: x, y: y, L: L, pw: pw, W: W, T: T };
+        if (sel >= 0) show(sel);
+      };
+      var show = function (i) {
+        if (!geo) return;
+        sel = i;
+        var p = h[i], prev = h[i - 1], cx = geo.x(i);
+        geo.g.setAttribute("visibility", "visible");
+        geo.guide.setAttribute("x1", cx); geo.guide.setAttribute("x2", cx);
+        geo.ca.setAttribute("cx", cx); geo.ca.setAttribute("cy", geo.y(p.in2027));
+        geo.cb.setAttribute("cx", cx); geo.cb.setAttribute("cy", geo.y(p.hp));
+        var dlt = function (k) {
+          if (!prev || prev[k] === p[k]) return "";
+          var v = p[k] - prev[k];
+          return '<em class="' + (v > 0 ? "up" : "dn") + '">' + (v > 0 ? "+" : "") + v + "%p</em>";
+        };
+        tip.innerHTML =
+          '<b class="vt-d">' + dayName(p.d) + (i === h.length - 1 ? " · 오늘" : "") + "</b>" +
+          '<span class="vt-r"><i class="w"></i>2027년 안<strong>' + p.in2027 + "%</strong>" + dlt("in2027") + "</span>" +
+          '<span class="vt-r"><i class="r"></i>' + esc(headName(p.head)) + "<strong>" + p.hp + "%</strong>" + dlt("hp") + "</span>";
+        tip.hidden = false;
+        var tw = tip.offsetWidth, left = cx + 14;
+        if (left + tw > geo.W - 4) left = cx - 14 - tw;
+        if (left < 4) left = 4;
+        tip.style.left = left + "px";
+      };
+      var hide = function () {
+        sel = -1;
+        if (geo) geo.g.setAttribute("visibility", "hidden");
+        tip.hidden = true;
+      };
+      var pick = function (e) {
+        if (!geo) return;
+        var r = geo.svg.getBoundingClientRect();
+        var px = (e.clientX - r.left) * (geo.W / r.width);
+        var i = Math.round((px - geo.L) / geo.pw * (h.length - 1));
+        i = Math.max(0, Math.min(h.length - 1, i));
+        if (i !== sel) show(i);
+      };
+      plot.addEventListener("pointerdown", pick);
+      plot.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) pick(e); });
+      plot.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
+      document.addEventListener("pointerdown", function (e) { if (sel >= 0 && !vt.contains(e.target)) hide(); });
+      draw();
+      var rt;
+      window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
     }).catch(function () {});
   }
 

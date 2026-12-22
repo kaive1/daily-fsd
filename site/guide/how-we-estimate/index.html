@@ -27,8 +27,8 @@
 <link rel="alternate" type="application/rss+xml" title="Daily FSD 브리핑" href="/feed.xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/app.css?v=202612220621">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "예상 시점과 확률은 이렇게 계산합니다", "description": "Daily FSD가 매일 아침 예상 시점 분포를 만드는 방법, 무엇을 보고 언제 조정하는지, 숫자를 읽을 때 주의할 점을 공개합니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-20", "dateModified": "2026-12-22", "mainEntityOfPage": "https://teslawhen.com/guide/how-we-estimate/", "author": {"@type": "Organization", "name": "Daily FSD", "url": "https://teslawhen.com/about/"}, "publisher": {"@type": "Organization", "name": "Daily FSD"}}</script><meta name="naver-site-verification" content="38d21d6ea03bc3b4c8a068f59557862172113a9c"><meta name="google-adsense-account" content="ca-pub-7034922126121462">
+<link rel="stylesheet" href="/assets/app.css?v=202612230620">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "예상 시점과 확률은 이렇게 계산합니다", "description": "Daily FSD가 매일 아침 예상 시점 분포를 만드는 방법, 무엇을 보고 언제 조정하는지, 숫자를 읽을 때 주의할 점을 공개합니다.", "inLanguage": "ko-KR", "datePublished": "2026-12-20", "dateModified": "2026-12-23", "mainEntityOfPage": "https://teslawhen.com/guide/how-we-estimate/", "author": {"@type": "Organization", "name": "Daily FSD", "url": "https://teslawhen.com/about/"}, "publisher": {"@type": "Organization", "name": "Daily FSD"}}</script><meta name="naver-site-verification" content="38d21d6ea03bc3b4c8a068f59557862172113a9c"><meta name="google-adsense-account" content="ca-pub-7034922126121462">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7034922126121462" crossorigin="anonymous"></script></head>
 <body class="sub">
 
@@ -60,7 +60,7 @@
       <span class="g-cat">방법론</span>
       <h1>예상 시점과 확률은 이렇게 계산합니다</h1>
       <p class="bp-lede">Daily FSD가 매일 아침 예상 시점 분포를 만드는 방법, 무엇을 보고 언제 조정하는지, 숫자를 읽을 때 주의할 점을 공개합니다.</p>
-      <p class="g-meta">처음 쓴 날 2026.12.20 (일) · 최신 데이터 반영 12.22 (화) · 약 3분</p>
+      <p class="g-meta">처음 쓴 날 2026.12.20 (일) · 최신 데이터 반영 12.23 (수) · 약 3분</p>
     </header>
     <div class="doc">
 <div class="callout">
@@ -72,7 +72,7 @@
 <p>국토교통부는 심사 일정을 공개하지 않고, 테슬라도 국내 배포 시점을 밝힌 적이 없습니다. 이런 상황에서 "언제 된다"고 날짜 하나를 찍으면 틀릴 수밖에 없고, 틀린 이유도 설명하기 어렵습니다. 그래서 이 사이트는 가능한 시점을 분기 단위로 나누고, 각 구간에 얼마나 무게를 두는지를 확률로 보여 줍니다. 확률이 높을수록 지금 알려진 사실로 볼 때 그 구간일 가능성이 크다는 뜻이지, 그때 된다는 약속은 아닙니다.</p>
 
 <h2>1. 남은 단계를 쪼갭니다</h2>
-<p>가장 빠른 길인 국토부 기술특례를 기준으로, 승인과 배포까지 남은 일을 단계별로 나누고 각각의 기간을 추정합니다. 12.22 (화) 기준은 다음과 같습니다.</p>
+<p>가장 빠른 길인 국토부 기술특례를 기준으로, 승인과 배포까지 남은 일을 단계별로 나누고 각각의 기간을 추정합니다. 12.23 (수) 기준은 다음과 같습니다.</p>
 <table class="tbl">
   <thead><tr><th>남은 단계</th><th>추정 소요</th></tr></thead>
   <tbody><tr><td>미국 자료 관련 추가 보완</td><td>1~2개월</td></tr><tr><td>공단 기술검토 · 정규 심의</td><td>3~4개월</td></tr><tr><td>시험장 · 실도로 실차 검증 · 이행조건 협의</td><td>2~3개월</td></tr><tr><td>한국용 빌드 배포</td><td>약 1개월</td></tr></tbody>
@@ -86,7 +86,7 @@
 </ul>
 
 <h2>3. 분기별 확률로 나타냅니다</h2>
-<p>단계별 기간을 더하면 빠르면 언제, 늦으면 언제라는 범위가 나옵니다. 여기에 승인이 반려되거나 정식 법제화(DCAS)로 넘어가는 경우를 '2028년 하반기 이후'에 담아, 전체 합이 100%가 되도록 나눕니다. 12.22 (화) 분포는 다음과 같습니다.</p>
+<p>단계별 기간을 더하면 빠르면 언제, 늦으면 언제라는 범위가 나옵니다. 여기에 승인이 반려되거나 정식 법제화(DCAS)로 넘어가는 경우를 '2028년 하반기 이후'에 담아, 전체 합이 100%가 되도록 나눕니다. 12.23 (수) 분포는 다음과 같습니다.</p>
 <table class="tbl">
   <thead><tr><th>구간</th><th>확률</th></tr></thead>
   <tbody><tr class=""><td>2027년 1분기 <span class="muted">1~3월</span></td><td><span class="bar" style="--w: 17.5%"></span><b>7%</b></td></tr><tr class=""><td>2027년 2분기 <span class="muted">4~6월</span></td><td><span class="bar" style="--w: 52.5%"></span><b>21%</b></td></tr><tr class="is-now"><td>2027년 3분기 <span class="muted">7~9월</span></td><td><span class="bar" style="--w: 80.0%"></span><b>32%</b></td></tr><tr class=""><td>2027년 4분기 <span class="muted">10~12월</span></td><td><span class="bar" style="--w: 50.0%"></span><b>20%</b></td></tr><tr class=""><td>2028년 상반기 <span class="muted">1~6월</span></td><td><span class="bar" style="--w: 25.0%"></span><b>10%</b></td></tr><tr class=""><td>2028년 하반기 이후 <span class="muted">또는 불허</span></td><td><span class="bar" style="--w: 25.0%"></span><b>10%</b></td></tr></tbody>
@@ -107,7 +107,7 @@
     <tr><td>특례 반려</td><td>정식 법제화 기준으로 재산정, 2028년 이후 중심</td></tr>
   </tbody>
 </table>
-<p>새로 확인된 사실이 없는 날은 분포를 그대로 두고 '예상 변동 없음'으로 기록합니다. 실제로 첫 공개일(2026.12.12 (토))에는 2027년 3분기 30%, 2027년 안 75%였고, 12월 15일 EU 표결 가결을 반영한 뒤 2026.12.22 (화) 현재 32%, 80%입니다. 날짜별 변화는 <a href="/brief/">날짜별 브리핑</a>에서 하루씩 확인할 수 있습니다.</p>
+<p>새로 확인된 사실이 없는 날은 분포를 그대로 두고 '예상 변동 없음'으로 기록합니다. 실제로 첫 공개일(2026.12.12 (토))에는 2027년 3분기 30%, 2027년 안 75%였고, 12월 15일 EU 표결 가결을 반영한 뒤 2026.12.23 (수) 현재 32%, 80%입니다. 날짜별 변화는 <a href="/brief/">날짜별 브리핑</a>에서 하루씩 확인할 수 있습니다.</p>
 
 <h2>5. 무엇을 보고 확인하나</h2>
 <ul>
@@ -177,7 +177,7 @@
     <p class="ft-note">공개 보도와 공공 자료를 바탕으로 매일 정리하는 비공식 트래커입니다. 테슬라, 국토교통부, 한국교통안전공단과 관련이 없으며, 예상 시점과 확률은 공식 발표가 아닌 추정입니다. 구매 · 투자 판단의 근거로 쓰지 마세요.</p>
     <p class="ft-links"><a href="/about/">소개</a><a href="/guide/">가이드</a><a href="/guide/faq/">자주 묻는 질문</a><a href="/guide/how-we-estimate/">예상 계산 방법</a><a href="/brief/">날짜별 브리핑</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></p>
     <p class="ft-contact">문의 · 협의 <a href="mailto:help@teslawhen.com">help@teslawhen.com</a> <span class="ft-sep">·</span> <a href="/privacy/">개인정보처리방침</a></p>
-    <p class="ft-meta">마지막 빌드 2026.12.22 06:21 KST</p>
+    <p class="ft-meta">마지막 빌드 2026.12.23 06:20 KST</p>
   </div>
 </footer>
 
@@ -194,6 +194,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.__FSD__ = {"anchors": {"applied": "2026-10-22", "returned": "2026-11-20", "resubmitted": "2026-12-07"}, "times": ["07:00"]};</script>
-<script src="/assets/app.js?v=202612220621" defer></script>
+<script src="/assets/app.js?v=202612230620" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aee6747254b94d3c8846d5354dd82b10"}'></script></body>
 </html>

@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-23",
+ "fresh": true,
+ "title": "독일, EU 결정 전 자국 승인 · 배포 시작… 국내는 새 공식 발표 없음",
+ "body": "독일 연방교통부가 네덜란드 승인을 받아들여 22일부터 감독형 FSD(유럽 명칭 TAD)를 허용했고 테슬라가 같은 날 배포를 시작해, 인정한 EU 회원국이 13개국으로 늘었습니다. 국내는 국토부 · 교통안전공단의 새 공식 발표가 없고, 대통령 직속 규제합리화위원회 민간 부위원장이 방송 인터뷰에서 '현대차를 기다려야 한다'는 취지로 말했다는 보도가 나왔지만 개인 의견이며 승인 권한은 국토부에 있습니다. 독일 결정은 이미 반영한 EU 표결의 연장선이고 국내 심사의 쟁점(미국 자료 · 추가 자료)은 그대로여서 예상 시점은 유지합니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "Drive Tesla",
+   "u": "https://driveteslacanada.ca/news/tesla-assisted-driving-germany-rollout/",
+   "d": "2026-12-22"
+  },
+  {
+   "pub": "EV",
+   "u": "https://eletric-vehicles.com/tesla/tesla-starts-fsd-rollout-in-germany-after-approval-ahead-of-eu-decision/",
+   "d": "2026-12-22"
+  },
+  {
+   "pub": "Drive Tesla (오마이TV 인터뷰 인용)",
+   "u": "https://driveteslacanada.ca/news/south-korea-tesla-fsd-hyundai-protection/",
+   "d": "2026-12-22"
+  }
+ ],
+ "log": [
+  "독일이 EU 집행위 결정 전에 네덜란드 승인을 받아들여 22일부터 허용하고 테슬라가 배포를 시작한 것을 해외 경로 · 쟁점 · 일정 · 국가별 현황에 반영했습니다(인정 국가 12→13개국). 이미 반영한 EU 표결의 연장선이라 분포는 그대로입니다.",
+  "국토부 · 교통안전공단의 새 공식 발표나 추가 보완 요구는 확인되지 않았습니다.",
+  "규제합리화위원회 민간 부위원장의 '현대차를 기다려야' 취지 방송 발언 보도를 쟁점에 넣었습니다. 승인 권한이 없는 기구 인사의 개인 의견이라 예상에는 반영하지 않았습니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 교통안전공단 자동차안전연구원이 특례 절차에 따라 기술검토를 하고 있습니다. 18일에는 연구원과 테슬라의 첫 기술검토 회의가 열려 보완 서류를 논의했다는 보도가 나왔습니다(21일, 실차 확인은 없었음). 연구원은 안전운행 로직 등 추가 자료를 요청했지만 테슬라가 아직 답하지 않았다는 보도(20일)도 있습니다. 자료가 충분하면 시험장과 실제 도로에서 실차 검증을 거치며, 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "실차 검증 · 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "공단 보완자료 검토 의견",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-23",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.23 (수)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "국회 정책토론회 · 자율주행차 안전기준과 제도화 로드맵",
+   "short": "국회 토론회",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": "2026-12-27",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.27 (일)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "UN R171 02 시리즈 국제 발효",
+   "short": "국제기준 발효",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": "2027-01-01",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "2027.01.01 (금)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "중국 레벨2 주행보조 강제 국가표준 시행 예정",
+   "short": "중국 L2 기준",
+   "path": "C",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Germany Approves Tesla Assisted Driving, Rollout Starts Now",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1pRlhmOGdUNnRudFVWazctX2ZUVW12YmduczlPSElKd0tvblFaWjZMdEtDUmd0OWdHM0RDZFdUY3hoeHMwT0o4TU8yWDhlOXJFSHFWc0IzeEZPOFo0emFvQ2RiZEJ2VkdtbG5OcWg0SnMxRkZvVFpLQkxtaFhSY0U?oc=5",
+   "src": "Tesla North",
+   "key": true,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "03:01"
+  },
+  {
+   "t": "Tesla FSD Launches in Germany Ahead of EU-Wide Rollout",
+   "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNbEJxcGZtOXdiNFlMMmY1NjJlMG1TdDliYXE2X0xWRTh2bHRsdVdOX3RLdXd4TmhnRDVOWl94MGJEWnZMN1IxWVVvLUtkeE9LLURpRUg3ODUtLTktRDJHUGdWZkI2Um5CN0ppbmxNanRuaG5UV3dqZjdLeU1Nd21GS0laRXlBVWNXZ1JmdVh1RE1JTjJPT0JZaQ?oc=5",
+   "src": "Not a Tesla App",
+   "key": false,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "01:25"
+  },
+  {
+   "t": "South Korean Official Suggests Holding Back Tesla FSD to Give Hyundai Time",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iRTYwTkk5TEhNTTYwZU1OV0pRUkVxNGg2MExrdUc2ejZvMTBRNWpLRkxZRGk5bDc4ZzB1ZnhvamtZZXc5QnBNUDBQa2RfVGZUS2twOFZYRzZZUU1TVk5Vb0JHMW44WHlMTzJlSkVlSEt5VWVBWl9lZkk5ZW52WWs?oc=5",
+   "src": "Drive Tesla Canada",
+   "key": false,
+   "rl": "국내",
+   "region": "KR",
+   "hm": "01:43"
+  },
+  {
+   "t": "유럽은 고쳐서 열었다…테슬라 '한국형 FSD' 나올까[최창민의 국토:AX]",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8tSkt4bmE5ZS1MMGZidHFINFBaOThjMmJDZEpVOXhxTFBJVDBpdXoxRm9PUC1nLUpUM0NsTm9jWTROV1BUVGktRGt0YkpKUC1kM3c?oc=5",
+   "src": "노컷뉴스",
+   "key": false,
+   "rl": "유럽",
+   "region": "EU",
+   "hm": "05:00"
+  }
+ ],
+ "news_n": 4
+}

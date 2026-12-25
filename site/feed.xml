@@ -6,7 +6,14 @@
   <atom:link href="https://teslawhen.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>국토부 특례 심사 단계, 해외 결정, 예상 시점 변화를 매일 정리합니다.</description>
   <language>ko-kr</language>
-  <lastBuildDate>Fri, 25 Dec 2026 06:14:58 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 06:14:41 +0900</lastBuildDate>
+  <item>
+    <title>12월 26일(토) · 일본, R171 개정 기준 관보 공포… 27일 국제 발효 앞두고 국내는 새 공식 발표 없음</title>
+    <link>https://teslawhen.com/brief/2026-12-26/</link>
+    <guid isPermaLink="true">https://teslawhen.com/brief/2026-12-26/</guid>
+    <pubDate>Sat, 26 Dec 2026 07:00:00 +0900</pubDate>
+    <description>일본이 25일 관보에 보조운전 국제기준(UN R171) 최신판을 반영한 개정 기준을 실어 27일(일)부터 적용한다는 보도가 나왔습니다. 고속도로형 도로에서 손을 떼는 주행과, 운전자 시선을 감시하는 등의 조건 아래 일반도로에서 시스템이 스스로 하는 차로변경을 허용하지만, 특정 시스템을 인가하는 것은 아니어서 테슬라는 따로 인가를 받아야 하고, 테슬라도 이 기준이 도심 FSD를 다 담지 못한다고 봅니다. 국내에서는 성탄 연휴 동안 국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출 소식이 없고 특례와 공통 기준을 함께 마련하자는 의견 기사만 이어져, 예상 시점은 유지합니다. 일본이 25일 관보에 R171 최신판을 반영한 개정 기준을 공포해 27일부터 적용한다는 보도를 국제기준 단계 · 쟁점 · 일정 · 국가별 현황(일본)에 넣었습니다. 기준 반영일 뿐 FSD 인가는 아니어서 분포는 그대로입니다. 국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출은 확인되지 않았습니다.</description>
+  </item>
   <item>
     <title>12월 25일(금) · 대만, 테슬라 감독형 FSD 도로시험 승인… 국내는 새 공식 발표 없이 공단 검토 계속</title>
     <link>https://teslawhen.com/brief/2026-12-25/</link>

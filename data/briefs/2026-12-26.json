@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-26",
+ "fresh": true,
+ "title": "일본, R171 개정 기준 관보 공포… 27일 국제 발효 앞두고 국내는 새 공식 발표 없음",
+ "body": "일본이 25일 관보에 보조운전 국제기준(UN R171) 최신판을 반영한 개정 기준을 실어 27일(일)부터 적용한다는 보도가 나왔습니다. 고속도로형 도로에서 손을 떼는 주행과, 운전자 시선을 감시하는 등의 조건 아래 일반도로에서 시스템이 스스로 하는 차로변경을 허용하지만, 특정 시스템을 인가하는 것은 아니어서 테슬라는 따로 인가를 받아야 하고, 테슬라도 이 기준이 도심 FSD를 다 담지 못한다고 봅니다. 국내에서는 성탄 연휴 동안 국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출 소식이 없고 특례와 공통 기준을 함께 마련하자는 의견 기사만 이어져, 예상 시점은 유지합니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "Tesla North",
+   "u": "https://teslanorth.com/2026/12/25/japan-hands-off-driving-rules-tesla-fsd/",
+   "d": "2026-12-25"
+  },
+  {
+   "pub": "일본 국토교통성(e-Gov)",
+   "u": "https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000324339",
+   "d": "2026-11-19"
+  },
+  {
+   "pub": "모터매거진",
+   "u": "https://www.motormag.co.kr/news/articleView.html?idxno=22572",
+   "d": "2026-12-25"
+  }
+ ],
+ "log": [
+  "일본이 25일 관보에 R171 최신판을 반영한 개정 기준을 공포해 27일부터 적용한다는 보도를 국제기준 단계 · 쟁점 · 일정 · 국가별 현황(일본)에 넣었습니다. 기준 반영일 뿐 FSD 인가는 아니어서 분포는 그대로입니다.",
+  "국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출은 확인되지 않았습니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 교통안전공단 자동차안전연구원이 특례 절차에 따라 기술검토를 하고 있습니다. 23일 국회 정책토론회에서 연구원 연구위원은 7일 자료에도 미비한 부분이 있어 추가 보완을 요청했고, 10명 규모 TF를 꾸려 검토 중이라고 밝혔습니다. 자료가 갖춰지면 시험장 평가와 실도로 주행시험을 함께 하겠다고 했지만 일정은 밝히지 않았고, 18일 첫 기술검토 회의에서도 실차 확인은 없었습니다. 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "실차 검증 · 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "테슬라 추가 보완자료 제출 · 공단 판단",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-27",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.27 (일)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "UN R171 02 시리즈 국제 발효",
+   "short": "국제기준 발효",
+   "path": "B",
+   "hl": null
+  },
+  {
+   "d": "2026-12-28",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.28 (월)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "대만 감독형 FSD 도로시험 시작",
+   "short": "대만 도로시험",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": "2027-01-01",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "2027.01.01 (금)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "중국 레벨2 주행보조 강제 국가표준 시행 예정",
+   "short": "중국 L2 기준",
+   "path": "C",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Japan’s new hands-off driving rules leave Tesla FSD waiting for approval",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQc1pIYXR0T2czNDdFRm5RellVc3pONWhmcjBYcV9iN3FyYmkwbWFIWHpsUElXWXA3MEF2Nk8tb2JvRjV6Wl9fR2s1a25ISEtCUl9kQ2tNU1NqU0NGNGZ4dW5QaTIyZ0hDajFZS3lGMWZuRzB0QmwyMDVTTkd5THhNSDZFbVFVWEROMG9OQUVhcGhiWGlXS2RWZGpyWi1hdXc?oc=5",
+   "src": "PrimeXBT",
+   "key": true,
+   "rl": "일본",
+   "region": "JP",
+   "hm": "02:02"
+  },
+  {
+   "t": "Tesla FSD in Japan: What the New Hands-Off Rules Mean",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE83Y1BQcjVsQ1NERFdXV3NRaFFfampvaW5sdWg5djRvMVMzSEI2Mk9aTWpDc0xqUTMtYjhhZkZKSHZxTmI3cFR2LV9hajVCVS1MbVFmOVlnNVFyN2w4RXZXLU9qX0V1azdodlpMR3lOWUt0RHhnZFBoUWUwd1lNZXc?oc=5",
+   "src": "Tesla North",
+   "key": false,
+   "rl": "일본",
+   "region": "JP",
+   "hm": "01:18"
+  }
+ ],
+ "news_n": 2
+}

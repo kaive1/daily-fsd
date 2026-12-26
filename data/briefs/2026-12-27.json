@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-27",
+ "fresh": true,
+ "title": "보조운전 국제기준 R171 02 시리즈 오늘 국제 발효일… 국내 기준 반영 · 특례 심사는 새 발표 없음",
+ "body": "일반도로에서 시스템이 스스로 하는 차로변경을 처음 담은 UN R171 02 시리즈가 영국 교통부 · 일본 국토교통성 문서에 적힌 대로 오늘(27일) 국제 발효일을 맞았고, 일본은 이날부터 개정 기준을 자국에 적용합니다. 다만 도심에서 손을 떼는 주행은 여전히 범위 밖이고, 한국은 국제기준이 자동으로 적용되지 않는 데다 근거가 될 자동차관리법 개정안이 국회 소위에 머물러 있어 국내 기준이 당장 바뀌지는 않습니다. 국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출 소식은 없어 예상 시점은 유지합니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "Not an FSD Tracker",
+   "u": "https://notanfsdtracker.com/foi-uk-dft-no-objection-un-r171-series-02-tesla-fsd",
+   "d": "2026-11-20"
+  },
+  {
+   "pub": "일본 국토교통성(e-Gov)",
+   "u": "https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000324339",
+   "d": "2026-11-19"
+  },
+  {
+   "pub": "Tesla North",
+   "u": "https://teslanorth.com/2026/12/25/japan-hands-off-driving-rules-tesla-fsd/",
+   "d": "2026-12-25"
+  },
+  {
+   "pub": "시대신문",
+   "u": "https://www.sidae.com/article/2026122314384256882",
+   "d": "2026-12-23"
+  }
+ ],
+ "log": [
+  "UN R171 02 시리즈가 27일 국제 발효일을 맞은 것을 국제기준 단계 · 쟁점 · 국가별 현황에 반영하고, 일정을 결과와 함께 지난 일정으로 옮겼습니다. 국내 안전기준 반영은 별도 절차라 분포는 그대로입니다.",
+  "자동차관리법 개정안이 12월 9일 국회 소위에 상정되지 않았다는 23일 보도를 법제화 단계에 더했습니다.",
+  "국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출은 확인되지 않았습니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 교통안전공단 자동차안전연구원이 특례 절차에 따라 기술검토를 하고 있습니다. 23일 국회 정책토론회에서 연구원 연구위원은 7일 자료에도 미비한 부분이 있어 추가 보완을 요청했고, 10명 규모 TF를 꾸려 검토 중이라고 밝혔습니다. 자료가 갖춰지면 시험장 평가와 실도로 주행시험을 함께 하겠다고 했지만 일정은 밝히지 않았고, 18일 첫 기술검토 회의에서도 실차 확인은 없었습니다. 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "실차 검증 · 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "테슬라 추가 보완자료 제출 · 공단 판단",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2026-12-28",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "12.28 (월)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "대만 감독형 FSD 도로시험 시작",
+   "short": "대만 도로시험",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": "2027-01-01",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "2027.01.01 (금)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "중국 레벨2 주행보조 강제 국가표준 시행 예정",
+   "short": "중국 L2 기준",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "w": "2027년 1월",
+   "when": "2027년 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "EU 집행위 이행결정 채택 · 공표",
+   "short": null,
+   "path": "C",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "New driving rules leave Tesla FSD Japan approval still pending",
+   "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVjJNOWRRaW9TakJ3WU5xaXVJOERMQ0dDUF84UWg4aFRIcTNQLWVYV1lfM2ZURXUzeURLdmh1by1iTmV1eGx0bXd5bVA4T0M0MlVDLVp2cDkxZlhjM0t2MWNERUlSZnNGWmRsZk5aZjNzR0dTWXlsUFpidEctYm1va015ZDhqZUdxcjQwQ3NjVjFfdGVrRlRNbVBSRnZaNlpGSHN4cW9ZTm9pSTFoUGhOMlNDdEJEYnFtYUVDa3RYZUNlQQ?oc=5",
+   "src": "Interesting Engineering",
+   "key": true,
+   "rl": "일본",
+   "region": "JP",
+   "hm": "00:17"
+  },
+  {
+   "t": "Japan widens hands-off driver assist rules, but Tesla FSD is still unapproved",
+   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWHd2ZkV3T1JoQXhoVTdQU2pDNDBvUVJGYjdMSVBqYm1xS3RxUndiNlFISFRDVjVTQldyUTN6ZEVqWURzajh1ZDVDLWE1VkYyOUt1ZG42X3drbEZXNFpRYlVYaXBOY2FrbEI2Y01HcFNvaFZpbUlRQ2lrU0s4SlRWLThjOWRvVnRCdHdnbnhfLXVWMlA2SU40MGhYUTlzQQ?oc=5",
+   "src": "MLQ.ai",
+   "key": true,
+   "rl": "일본",
+   "region": "JP",
+   "hm": "01:54"
+  },
+  {
+   "t": "Tesla FSD v15.2 reaches early testers with Grok voice control of driving",
+   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTjJ1VGxkNWdLWXNCX2FpWi1mVGlPQUlwYVk2NUJLTmoxcDNnQmM0UXhrQURCMEZpTTNKVG84UTAwVGR1Q3U3ZGhUcDR6V05sMmVtaFgyMkNPcmZEUjJkNGFidU5HTXZBMmxhb2h4M053dkNsZ3BVaFVReXdEZEhBSDg1bERtQVJLOWkycUg4cmVqYjJybElR?oc=5",
+   "src": "MLQ.ai",
+   "key": false,
+   "rl": "해외",
+   "region": "GL",
+   "hm": "03:54"
+  }
+ ],
+ "news_n": 3
+}

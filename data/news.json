@@ -1,6 +1,66 @@
 {
- "updated_at": "2026-12-26T06:12+09:00",
+ "updated_at": "2026-12-27T06:12+09:00",
  "items": [
+  {
+   "t": "Tesla FSD v15.2 reaches early testers with Grok voice control of driving",
+   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTjJ1VGxkNWdLWXNCX2FpWi1mVGlPQUlwYVk2NUJLTmoxcDNnQmM0UXhrQURCMEZpTTNKVG84UTAwVGR1Q3U3ZGhUcDR6V05sMmVtaFgyMkNPcmZEUjJkNGFidU5HTXZBMmxhb2h4M053dkNsZ3BVaFVReXdEZEhBSDg1bERtQVJLOWkycUg4cmVqYjJybElR?oc=5",
+   "src": "MLQ.ai",
+   "at": "2026-12-27T03:54+09:00",
+   "lang": "en",
+   "region": "GL",
+   "key": false,
+   "id": "66eee7af9316"
+  },
+  {
+   "t": "Japan widens hands-off driver assist rules, but Tesla FSD is still unapproved",
+   "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWHd2ZkV3T1JoQXhoVTdQU2pDNDBvUVJGYjdMSVBqYm1xS3RxUndiNlFISFRDVjVTQldyUTN6ZEVqWURzajh1ZDVDLWE1VkYyOUt1ZG42X3drbEZXNFpRYlVYaXBOY2FrbEI2Y01HcFNvaFZpbUlRQ2lrU0s4SlRWLThjOWRvVnRCdHdnbnhfLXVWMlA2SU40MGhYUTlzQQ?oc=5",
+   "src": "MLQ.ai",
+   "at": "2026-12-27T01:54+09:00",
+   "lang": "en",
+   "region": "JP",
+   "key": true,
+   "id": "812fb8f6f754"
+  },
+  {
+   "t": "New driving rules leave Tesla FSD Japan approval still pending",
+   "u": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVjJNOWRRaW9TakJ3WU5xaXVJOERMQ0dDUF84UWg4aFRIcTNQLWVYV1lfM2ZURXUzeURLdmh1by1iTmV1eGx0bXd5bVA4T0M0MlVDLVp2cDkxZlhjM0t2MWNERUlSZnNGWmRsZk5aZjNzR0dTWXlsUFpidEctYm1va015ZDhqZUdxcjQwQ3NjVjFfdGVrRlRNbVBSRnZaNlpGSHN4cW9ZTm9pSTFoUGhOMlNDdEJEYnFtYUVDa3RYZUNlQQ?oc=5",
+   "src": "Interesting Engineering",
+   "at": "2026-12-27T00:17+09:00",
+   "lang": "en",
+   "region": "JP",
+   "key": true,
+   "id": "bc72dc63dc10"
+  },
+  {
+   "t": "테슬라, 중국 내 AI 교육 센터 본격 가동… FSD 현지화 공세 박차",
+   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQakFxT1ZmYmZlVFQ5UFpTWl81Ny1xOEViSmNkV2hWcTk4c2tfdVZkQmlqTVNoSFJOWWo0b3VuV2ZNQnRKRHppR1N2bE4wbWFwMW1nT2FBTWQxaXg4Uy1zRl9JTDFYV2NqQXliaUhzdnVIS183bVNJbWtKSDhkVkQzbks5Nl9QYWxiMGJNM0RJdjNzV3FrbDVFVkdNbHNlMUpqTGFtYQ?oc=5",
+   "src": "다나와 자동차",
+   "at": "2026-12-26T17:26+09:00",
+   "lang": "ko",
+   "region": "KR",
+   "key": false,
+   "id": "bb386470c982"
+  },
+  {
+   "t": "테슬라 FSD 15.2 배포 시작…그록에 말로 자율주행 켠다",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE83cEFjUmRiRjlrVmRWZGcwTDVnUGJZYVh6a0paOFA0cUoxZ05JLXhxY2dMX0lWRUwyR01YNENRUXFsb0Vza1U5OXZPd0RCNEZHcUNLdjZvdW0zY3ROSk1aY3dwTzlpOWc?oc=5",
+   "src": "제민일보",
+   "at": "2026-12-26T14:54+09:00",
+   "lang": "ko",
+   "region": "KR",
+   "key": false,
+   "id": "86181ab6c65e"
+  },
+  {
+   "t": "테슬라 FSD v15.2, 화면 두 번 눌러 주차 칸과 방향 정한다…배포일은 아직 없다",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IdW9JajRMRkI4VjNwUk5XSmo2Vm83MUlRM21UeWpGZnkwX1A4TTRySDVhZTI1RjAwLWItYjMya0FqbkRGRHpDWjhDajh2cFYwdFYxeGxR?oc=5",
+   "src": "위키트리",
+   "at": "2026-12-26T14:04+09:00",
+   "lang": "ko",
+   "region": "KR",
+   "key": false,
+   "id": "4a930f0095b0"
+  },
   {
    "t": "Japan’s new hands-off driving rules leave Tesla FSD waiting for approval",
    "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQc1pIYXR0T2czNDdFRm5RellVc3pONWhmcjBYcV9iN3FyYmkwbWFIWHpsUElXWXA3MEF2Nk8tb2JvRjV6Wl9fR2s1a25ISEtCUl9kQ2tNU1NqU0NGNGZ4dW5QaTIyZ0hDajFZS3lGMWZuRzB0QmwyMDVTTkd5THhNSDZFbVFVWEROMG9OQUVhcGhiWGlXS2RWZGpyWi1hdXc?oc=5",
@@ -20,6 +80,16 @@
    "region": "JP",
    "key": false,
    "id": "53afe6421435"
+  },
+  {
+   "t": "Why Japan’s New Hands-Off Rules Don’t Unlock Tesla FSD Yet",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE83Y1BQcjVsQ1NERFdXV3NRaFFfampvaW5sdWg5djRvMVMzSEI2Mk9aTWpDc0xqUTMtYjhhZkZKSHZxTmI3cFR2LV9hajVCVS1MbVFmOVlnNVFyN2w4RXZXLU9qX0V1azdodlpMR3lOWUt0RHhnZFBoUWUwd1lNZXc?oc=5",
+   "src": "Tesla North",
+   "at": "2026-12-26T01:18+09:00",
+   "lang": "en",
+   "region": "JP",
+   "key": false,
+   "id": "9120674083b9"
   },
   {
    "t": "[칼럼]유럽에서 승인한 테슬라 FSD, 우리가 열기에는 시간이 필요하다",
@@ -62,6 +132,16 @@
    "id": "6d1219860640"
   },
   {
+   "t": "Musk Says FSD Approval in Europe and China Coming ‘Hopefully’ This Month",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQanNLZ004a3JLSVN2MmJ6a1lmUjNldUhDQ2NaSVRkbzVmM2ppdjREdHJwQzVkR2hLREd0RXBzcnRaWUFWYlBwczl6VEF5ZXVzSXNTYWtKS2pzQy1jMDQ0bkF0cjNMT3V4UExzWG5yTFdKYXNBd3ZmVjFPMzFrQW96T3pQd3l4VVk5NjJSVXhZQloyLVF1djdOdFRpdnE5OW8xUElQVHl1WkFwZw?oc=5",
+   "src": "Electric Vehicles",
+   "at": "2026-12-25T05:02+09:00",
+   "lang": "en",
+   "region": "EU",
+   "key": true,
+   "id": "93f821d266f3"
+  },
+  {
    "t": "토요타, 2028년 '레벨 2++' 운전자 보조 시스템 도입…테슬라 FSD와 대립각",
    "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNY1JNUnZCaWhaTEhxRGxEUnEzeTMwX01seGJfSFJLcG1iWFY0cmRlYlhLZkxRYWhyWHE1N3lOLXI1WGR1eE5Kd0VxYkV6VW1TX2VOSFh0bTAtVjMwRml4WHVaNklYenZWdU9jajJYT1R1VTlaRWNOdHQ5N0tqb2MtT3NpQUFkNUpFa1BQeXRYVFAydmNJS21uSUo2b2NLbXdlM19NT19KTFlFMDBHdzJxNkRIekVBX3FrMW5ZZDR3a1BHRDVaUXhrQy1pLTdTWXVBbVE3b3ln?oc=5",
    "src": "다나와 자동차",
@@ -100,6 +180,16 @@
    "region": "GL",
    "key": true,
    "id": "88e58636e96c"
+  },
+  {
+   "t": "Tesla FSD Files Withheld by Bulgaria After France Demanded Confidentiality",
+   "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMkxaa2ZfY2Q4Z3Q2NmpQU0IxMUpjZmZoRUtNN3htWmw2LUhHd2M1NFFXR1pJcUFDcnpzSVZmNy0ycEdDRk9Fd0dkdjJTbmlPV2llRXZEblFWdC1EeEJ5SVIydDU2ZnhjRzFQR1FrXzY1dXFQVzloenRkOUFGcXlyU0dRRVFtVzlBSVZhOVhBQy1Bc0M1MEVUV0kzRS1CSHhjUEtsTDVzSlBRWFRRTDBN?oc=5",
+   "src": "Electric Vehicles",
+   "at": "2026-12-24T19:00+09:00",
+   "lang": "en",
+   "region": "EU",
+   "key": false,
+   "id": "1d03f70154f8"
   },
   {
    "t": "Tesla Wins Approval to Road-Test FSD in Taiwan From December 28",
@@ -512,6 +602,16 @@
    "id": "6edc5cbf841a"
   },
   {
+   "t": "Korea Starts Full Tesla FSD Review, 57 Days After Applying",
+   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSFZUQzRldWRDRG1GWndHUWYxY3VtbktCcmF1SmsyY1VvSmZtTW1LbVMtN2xsX09MT1VUaGJ5UFh6dmRra3FyaHVLZ1M1aXI5cFM1QU5NQVBoM3Z0aXBGZnFiaEtuWjVYU19WSVlKMEdaX0hEX1M0S0ZDLUJiRERhZG1Mci1FeEY1ckF3Um1B?oc=5",
+   "src": "FourWeekMBA",
+   "at": "2026-12-22T01:42+09:00",
+   "lang": "en",
+   "region": "KR",
+   "key": false,
+   "id": "59c01efc7c55"
+  },
+  {
    "t": "South Korea Begins FSD Review That Could Unlock 180,000 Teslas",
    "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPT1dTR0Q5bDdSN25oUjhPc3FFVHZ2N3lsSkhibGF2LXE5V0ZSRmdEWnZUa3BaMUFMQ2JTV0hGRnRESzVLZVU5S3RDb1hOdHliR1ptSzRiR2Q5aW9Hb09FSHEwZzhBLVNNWFUxMWdwVjNjdmdVQmpGc3Z6c3oxTG9wS1BOczlJV1FWVThOX1FpVkV5bUFaV2o1VjREUTAwdw?oc=5",
    "src": "BASENOR",
@@ -892,6 +992,16 @@
    "id": "f8f57e7f47c7"
   },
   {
+   "t": "Tesla Ditched ‘Full Self-Driving’ and Cut Its Speed Margin From 50% to 10%. That’s What It Took to Win All 27 EU Countries",
+   "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcVBSNTFzZ240d25fSk5FMktxQzF5U3ZQYkFsMUdPSHpDUjFaSUVOaFhWSUw4Q2VpSTQxdE1oa2hJNUQ1SWVKdWMyUmZLcFpFNHFWZlRpZEdjbmZ4dllrMTAyQXZ4VjM5dGhpay04QjZ1VUFzcEZ6UDNwc25vUEtDZmNCc05WaWc1SUItbndLOEZrWk16S25tU0o3bWhKVkU?oc=5",
+   "src": "Yahoo Autos",
+   "at": "2026-12-18T23:00+09:00",
+   "lang": "en",
+   "region": "EU",
+   "key": false,
+   "id": "5a71ad91e1d8"
+  },
+  {
    "t": "Tesla FSD China Unlock Claim: 10 Minutes, Unverified",
    "u": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNUHZoenVHZ3dyZ3EzR1NNbS1NbnNpMGRSUF9YUU9ueFF1N080U0tGWXFQcnk0VXRUR0J2YmliMk5IaW1HT0duaEZJTVVWUnRHSDkyeDRZMEp2NnA5TUpRYTlFN1NsQ0VYbUJlYU9jX3pPN2dNVXhpcHNaSkhpalpnWDZ5d1BsT1k?oc=5",
    "src": "shattered.io",
@@ -980,6 +1090,16 @@
    "region": "KR",
    "key": false,
    "id": "17fdd7907fb6"
+  },
+  {
+   "t": "EU member states approve Tesla Assisted Driving: 22 in favour, none against",
+   "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZHd6Q0p5bDEybG5NemVwUy1URDdZTFh3dkRfTjNuY0R5aERMX3lEeVBiT29GWmxsOUpvOUZ1QW1SMGJuS1JFSk9XcG5jbkJBdlltMy01R2U2eXhJTlI0cTVlTThqLXdDR3FfZWxKS2NDYWNrUktzTTR6VnM4VzRvNE1UdWV4YlEzNHIxV0taLTB4S2hqUzlFVVdEV3dQSFlaRmlzenBUaHN4SjY1RW9yTFBVNUk?oc=5",
+   "src": "Moomoo",
+   "at": "2026-12-18T11:42+09:00",
+   "lang": "en",
+   "region": "EU",
+   "key": true,
+   "id": "a147235574f2"
   },
   {
    "t": "Tesla FSD v14 Lite rolls out to older Model 3 and Model Y in NZ",
@@ -1652,6 +1772,16 @@
    "id": "3491e64f56e7"
   },
   {
+   "t": "EU 전역 문턱 넘은 테슬라 FSD…한국 18만대는 언제",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1SMnNRMEdHWE9jQ25tbVpMN1kyUHcwS0tQQ19JVE5qM1hFTVRZRWQwcDIxT1pJbGg2cU9SQ2tmY2xJTFFYRlNJZDlqcUdha1Y1bXk3bk1mdk5LNmdFWjM2RW1LYnlsTFRmWjZsQ2ZiMA?oc=5",
+   "src": "전남일보|진일보",
+   "at": "2026-12-16T17:00+09:00",
+   "lang": "ko",
+   "region": "EU",
+   "key": false,
+   "id": "8c9660a0b1e7"
+  },
+  {
    "t": "국토부 \"中산 테슬라 FSD, 국내 도로 맞춰 안전성 검증\"",
    "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1oRjFlMGpEVXg3LVBmd3ZiNWI2bjVHeENid1JXX25pdnVLTEJjVzRuZ2ZITWthelE5Z0RIRlh5bXVCajQ0cDNiYXFQTVZ6UlZsMV9ReHdzcERlUQ?oc=5",
    "src": "파이낸셜뉴스",
@@ -1870,136 +2000,6 @@
    "region": "EU",
    "key": false,
    "id": "a82358a0f8d5"
-  },
-  {
-   "t": "테슬라, EU 27개국서 FSD 승인 획득⋯ 중국산 모델3·Y 국내 도입 주목",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1fWFFTRlJpZzBhVTFlZ3lra2VHWEFodG9DUXdiZXhoaTh6bE5jbW5Ga0pnZTVfc0dEbGwtVVc0eENpZmQtQUhNVnptakR6WmU4TUVjSG9zYzI1SmhRajg0RGJSZlVibnR2SkhrV0xyZw?oc=5",
-   "src": "엠투데이",
-   "at": "2026-12-16T07:55+09:00",
-   "lang": "ko",
-   "region": "KR",
-   "key": true,
-   "id": "41bdb06041f2"
-  },
-  {
-   "t": "Tesla wins EU vote on assisted driving after three concessions, final nod due in January",
-   "u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQVGxzT0hPdV8waEhjdVo1RWJIWVpTeVVHNWlrLVpEem9seFF5aWw1bHVCU2FVbkgySk9hR0FUTlphWjFHb2p6LWg2NnNRWXZSNDFIbVd0YlBOVTlvX2U1eGFrZmtBdU5TQXBlMHlhVEJzZ01lMlpnOEFBYjJSYkRzMUdEWjM3bXYwNDN1NlFObXZmRlBsQ1BlSnpfWVVBNkFGY3JnTTNSc2lnX0VkOVpSVHFmMjc2TVpPVzBXbHpSSGU4VHAweDBnX3V2NXVEdzkyQUhQRDJRemJCa09LbDRycA?oc=5",
-   "src": "TradingView",
-   "at": "2026-12-16T07:52+09:00",
-   "lang": "en",
-   "region": "EU",
-   "key": true,
-   "id": "d93326708f23"
-  },
-  {
-   "t": "테슬라 'FSD' 유럽 전역 허용 길 열렸다...EU 회원국 승인",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5NejFQS3B6VDZXM3Bhd0ozeC1KLXhHTzdMZjN1RWtUS2ZoSU02ZlpNN1JWa1R2UGJWTjdEOGJITGtKRkNGWGZYTDZwd01LRUVxSngxb2xVaHVfdXdXbFczaQ?oc=5",
-   "src": "KBC광주방송",
-   "at": "2026-12-16T07:45+09:00",
-   "lang": "ko",
-   "region": "EU",
-   "key": true,
-   "id": "38a49ab6d444"
-  },
-  {
-   "t": "EU, 테슬라 FSD 27개국 확대 승인안 가결…한국 승인, 안정성 판단의 선례",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE45dkZESWJ2MHZsZ0FPWHo4V2prN1VBWEFFOUV4d2NMdGFrcDV1OUl0UlRZMHhVQTBwWnkxbURFcDdYYmNOVXFRdkx0NExJOEF3U1p4Z2xzYU0wUjFYOXlNdndiWTQ4Wm9JbnZILUxR?oc=5",
-   "src": "아시아투데이",
-   "at": "2026-12-16T07:40+09:00",
-   "lang": "ko",
-   "region": "EU",
-   "key": true,
-   "id": "21d19066b611"
-  },
-  {
-   "t": "테슬라 FSD 개명 ‘어시스티드 드라이빙' EU 첫 승인... 도심 핸즈프리 주행",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5Xdm9oekRFbEpwMFBZM2ZzcEx1WUJmWDVJT2phVWhBMEFmN3RVcHExSTQ2NjkzWnp3OGpsMndMUzl4YXVFVzNndlBJeUVvSXRuX0NyVF9MYW5hUGgyVElZLThud1FDa2JRS0pkWkpB0gFyQVVfeXFMUE9vM0t2b21tV1h3cGlEaUItMVpEbXF3cFFPZW4xV290VVVwNWl4TVZ1V1JOd2FjNVI1NGhUbXhlVEpOMGxYZXpQcjJsWXFZdVZZLVk4WVBjWEtxRXN5RXRZNGV5VFJBVFIwSHFNYnFycG9n?oc=5",
-   "src": "오토헤럴드",
-   "at": "2026-12-16T07:05+09:00",
-   "lang": "ko",
-   "region": "EU",
-   "key": true,
-   "id": "7b3702c56a6c"
-  },
-  {
-   "t": "[MUST KNOW5]마이크로소프트, JP모건 최선호주 편입·테슬라 FSD 유럽 승인",
-   "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPekVxcl8wRURINTB6aFEwMjd4clByY1c5MXpkSFA2QWpPLWNzT1N5NWM3bkxFTF84b2ZRajJjUk5QdktTUFIzRU9DNDhtVzltWjJ3SC1xSG93ZWF1THB2UmNUWDFNdXhCTF9DeW9oV05qNWVGSkdFOTF0eVpxNGRMSA?oc=5",
-   "src": "이데일리",
-   "at": "2026-12-16T07:02+09:00",
-   "lang": "ko",
-   "region": "EU",
-   "key": true,
-   "id": "aa81e160fe9b"
-  },
-  {
-   "t": "Musk: Tesla FSD Approval in the U.K. ‘Probably’ Coming by March 2027",
-   "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNUlmakd0bXdoVWY2Z1UxMFFEb19yWUZKY0wxNHRtcGdPSTVuQ3dvSHhJVmYxd1Rta1E1dFJleG52ZVZTd2NyT3Npd0dmc2trdHdIYXVpdFBFb1NJM2FiTGhVT1BIeUpVdUlQc3hlY3p3MXBGS2tQY05TTEhuUXhwaHJXQzRQRUg3ZmtMZXNmYlJrbkszSDR4WWNDYldNOVpRRldhcA?oc=5",
-   "src": "Not a Tesla App",
-   "at": "2026-12-16T06:42+09:00",
-   "lang": "en",
-   "region": "GL",
-   "key": true,
-   "id": "83459e366de8"
-  },
-  {
-   "t": "Consumer group alleges Tesla misled South Korean buyers on FSD",
-   "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmptNWFQbTJFamFTVmJ3YXdFTzJHekM2MzRFVmpfSmlLOGNfWVlCVG4zN3p0OTEwVWhLTDR5QzdmQkxLN3JFQTRzMTRndHBTNHNYeUwyTjZJOGVGUDJ5MVFOa0tqVi1iX3REdkNSS0ptRF84UkVOYmpjWVA0NTNwY2N2dmtYRkt2cU9IaFVSSTQxb2c5OW1QNHJET2xVWHRHaksxUDdPUnRlcmVNb1loMnVXY0RNOUU?oc=5",
-   "src": "scanx.trade",
-   "at": "2026-12-16T06:15+09:00",
-   "lang": "en",
-   "region": "KR",
-   "key": false,
-   "id": "d7326e21937d"
-  },
-  {
-   "t": "Tesla Admits Autopilot or FSD Active in Accident that Killed a 12-Year-Old Child",
-   "u": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1HdTlldml1VXBFeXBrajhoektWQW9uRFNYVVAzcTFoZXJKVS1hNWFCcHo3ZFM0aHhyTDhKSXhwX21pdmE4?oc=5",
-   "src": "VOI.ID",
-   "at": "2026-12-16T05:44+09:00",
-   "lang": "en",
-   "region": "GL",
-   "key": false,
-   "id": "06624202989c"
-  },
-  {
-   "t": "테슬라, 유럽 27개국 FSD 승인 확보…머스크 \"고맙다\"",
-   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE80Mk9WaWkwOUgxdUVmTlh4NlNQOWFsOVFXdXBCZnVsc2FHc3ozYnZwdklpeGRjOW5GYzFTSEE1U2NTbmZCMlhxb1JqNm94cENsc0pLXzdPNUNlbUQ2U0E5Yg?oc=5",
-   "src": "아시아경제",
-   "at": "2026-12-16T05:36+09:00",
-   "lang": "ko",
-   "region": "EU",
-   "key": true,
-   "id": "fc69a2c24240"
-  },
-  {
-   "t": "테슬라, 전기차 넘어 AI 수익모델 확장…유럽·중국 FSD 시장 공략",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kOFB2aWFYaGI5cXRGclBqYThxUVJ1dWR0RU1xVzhKb2lMQWxfT0gtYmdaenc5Q1lhMC00bE1TTTRYX0VCcEUtTGNrUUpTXzVxZG1nY1pPUG9oRnZ1RThia09kbUFkM3c?oc=5",
-   "src": "제민일보",
-   "at": "2026-12-16T05:22+09:00",
-   "lang": "ko",
-   "region": "EU",
-   "key": false,
-   "id": "51e8fc98d368"
-  },
-  {
-   "t": "Tesla CEO Elon Musk Eyes FSD Approval In UK By Q1 2027 After EU Greenlight",
-   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSDBybnRPZV9UdVpFSEJGaWE3NEJnSk9ScmVpTVVzQWt4OXQyWTE3RGhnWFRfX3hHM0NVSUljclZ1cDNhUzFxSWNmeFBIQVZpOTRUaE9kWXJTd0NCQXJxM3EyMEhLNTJsWURKY0JrTDIwNGdROUxWU3JSd2tIVmpQQ2wzV1ZQQ2JYMXZxdm13?oc=5",
-   "src": "Yahoo Finance",
-   "at": "2026-12-16T05:19+09:00",
-   "lang": "en",
-   "region": "EU",
-   "key": true,
-   "id": "9c67d9baf227"
-  },
-  {
-   "t": "테슬라 감독형 FSD 특례 재신청과 심사 쟁점",
-   "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9OSkVBMFMteld1ck9QLUhqelowY1F6bWNESlcxOHg1UTV5aXhjMF8zLXNkcW8zcDM4ZzZIX0JaMmVaWm9NYmV4cnI0WkE?oc=5",
-   "src": "브런치",
-   "at": "2026-12-16T05:00+09:00",
-   "lang": "ko",
-   "region": "KR",
-   "key": true,
-   "id": "cc1eef10abb9"
   }
  ]
 }

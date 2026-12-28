@@ -6,12 +6,12 @@
 {% block body %}
 <article class="brief-page guide">
   <div class="wrap narrow">
-    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><a href="/guide/">가이드</a><span>›</span><b>{{ g.cat }}</b></nav>
+    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><a href="{{ g.sec_url or '/guide/' }}">{{ g.sec_name or '가이드' }}</a><span>›</span><b>{{ g.cat if not g.sec_name else (g.start | replace('-', '.')) ~ ' 주' }}</b></nav>
     <header class="bp-head">
       <span class="g-cat">{{ g.cat }}</span>
       <h1>{{ g.h1 }}</h1>
       <p class="bp-lede">{{ g.desc }}</p>
-      <p class="g-meta">처음 쓴 날 {{ fmt_day(g.published, year=True) }} · 최신 데이터 반영 {{ analysis_label }} · 약 {{ g.minutes }}분</p>
+      {% if g.sec_name %}<p class="g-meta">대상 기간 {{ fmt_day(g.start, year=True) }} ~ {{ fmt_day(g.end) }} · 약 {{ g.minutes }}분</p>{% else %}<p class="g-meta">처음 쓴 날 {{ fmt_day(g.published, year=True) }} · 최신 데이터 반영 {{ analysis_label }} · 약 {{ g.minutes }}분</p>{% endif %}
     </header>
     <div class="doc">
 {{ g.body | safe }}
@@ -37,7 +37,7 @@
     </aside>
 
     <section class="g-more">
-      <h2>다른 가이드</h2>
+      <h2>{{ '함께 읽기' if g.sec_name else '다른 가이드' }}</h2>
       <ul class="g-list">
       {% for r in g.related %}
         <li><a href="{{ r.url }}"><span class="g-cat sm">{{ r.cat }}</span><b>{{ r.title }}</b><span class="g-desc">{{ r.desc }}</span></a></li>

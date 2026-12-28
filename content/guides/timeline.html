@@ -1,0 +1,25 @@
+<div class="callout">
+  <b>한 줄 요약</b>
+  <p>국제기준 UN R171이 발효된 2024년 9월부터 오늘까지, 중국산 테슬라 FSD 국내 허용과 관련해 확인된 일을 날짜순으로 모두 모았습니다. 새 일이 생기면 매일 아침 이 연표에도 자동으로 더해집니다.</p>
+</div>
+
+<h2>지금까지 있었던 일</h2>
+<p>총 {{ st.timeline.past|length }}건 · {{ analysis_label }} 기준 · 각 항목의 근거는 아래 '참고 자료'와 트래커 출처 표시로 확인할 수 있습니다.</p>
+<ol class="tl-list">
+{% for e in st.timeline.past %}
+  <li><span class="tl-d">{{ e.d | replace('-', '.') }}</span><span class="tl-t">{{ e.t }}</span>{% if e.srcs %}<span class="tl-s">{% for sid in e.srcs[:2] %}{% set s = srcmap.get(sid) %}{% if s %}<a href="{{ s.u }}" target="_blank" rel="noopener nofollow">{{ s.pub }}</a>{% endif %}{% endfor %}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+
+<h2>앞으로 예정된 일</h2>
+<ol class="tl-list next">
+{% for e in st.timeline.upcoming %}
+  <li><span class="tl-d">{{ e.w or (e.d | replace('-', '.')) }}</span><span class="tl-t">{{ e.t }}{% if e.kind == 'est' %} <span class="pill done">추정</span>{% endif %}</span>{% if e.n %}<span class="tl-s muted">{{ e.n }}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+
+<h2>흐름으로 보면</h2>
+<p><b>국제기준이 먼저 움직였습니다.</b> 2024년 UN R171이 발효되고 2026년 6월 02 시리즈가 채택되면서, 일반도로에서 시스템이 스스로 하는 기동이 처음 국제기준 안으로 들어왔습니다.</p>
+<p><b>미국산이 먼저 열렸습니다.</b> 한 · 미 FTA 덕분에 미국산 모델 S · X(2025년 11월)와 모델 3 · Y(2026년 7월)는 국내에서 FSD를 쓰기 시작했고, 같은 차를 타는 중국산 차주와의 차이가 문제로 떠올랐습니다.</p>
+<p><b>유럽이 길을 냈습니다.</b> 2026년 4월 네덜란드 승인 이후 회원국이 하나씩 받아들였고, 12월 회원국 표결 가결과 독일 · 스웨덴의 자국 허용으로 유럽 인구의 절반 가까이가 쓸 수 있게 됐습니다.</p>
+<p><b>국내 절차는 서류 단계에 머물러 있습니다.</b> 10월 22일 특례 신청 이후 보완 요구와 재제출, 추가 보완 요청이 이어졌고, 아직 실차 검증은 시작되지 않았습니다. 다음 큰 변화는 보완 자료 제출과 실차 검증 착수가 될 가능성이 큽니다.</p>

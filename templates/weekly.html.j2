@@ -1,0 +1,20 @@
+{% extends "_layout.html.j2" %}
+{% block title %}주간 정리 — 중국산 테슬라 FSD 한 주의 흐름 | Daily FSD{% endblock %}
+{% block description %}매주 월요일, 지난 한 주 동안 국토부 특례 심사와 해외 승인, 국제기준에서 무엇이 바뀌었고 예상이 어떻게 움직였는지를 정리합니다.{% endblock %}
+{% block path %}/weekly/{% endblock %}
+{% block body %}
+<section class="brief-page">
+  <div class="wrap narrow">
+    <nav class="crumb" aria-label="위치"><a href="/">Daily FSD</a><span>›</span><b>주간 정리</b></nav>
+    <header class="bp-head">
+      <h1>주간 정리</h1>
+      <p class="bp-lede">매일 바뀐 것은 <a href="/brief/">날짜별 브리핑</a>에, 한 주의 흐름은 여기에 정리합니다. 매주 월요일 지난주 분이 올라옵니다.</p>
+    </header>
+    <ul class="g-list big">
+    {% for w in weekly %}
+      <li><a href="{{ w.url }}"><span class="g-cat sm">{{ w.start | replace('-', '.') }} ~ {{ w.end[5:] | replace('-', '.') }}</span><b>{{ w.h1 }}</b><span class="g-desc">{{ w.desc }}</span><span class="g-min">약 {{ w.minutes }}분</span></a></li>
+    {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

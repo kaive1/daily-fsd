@@ -49,6 +49,29 @@ def build(ctx: dict, env, site: Path) -> list[dict]:
         (d / "index.html").write_text(env.get_template("guide.html.j2").render(g=g, guides=guides, **ctx), encoding="utf-8")
         out.append({"loc": g["url"], "pri": "0.7"})
 
+    # 주간 정리
+    weekly = json.loads((CONTENT / "weekly.json").read_text(encoding="utf-8"))
+    weekly.sort(key=lambda w: w["start"], reverse=True)
+    for w in weekly:
+        raw = (CONTENT / "weekly" / f"{w['slug']}.html").read_text(encoding="utf-8")
+        w["body"] = env.from_string(raw).render(**ctx)
+        w["minutes"] = max(2, round(_text_len(w["body"]) / 550))
+        w["refs"] = [{"t": srcmap[s].get("t", ""), "pub": srcmap[s].get("pub", ""), "d": srcmap[s].get("d", ""), "u": srcmap[s].get("u", "")} for s in w.get("srcs", []) if s in srcmap]
+        w["url"] = f"/weekly/{w['slug']}/"
+        w["cat"] = "주간 정리"
+        w["published"] = w["end"]
+        w["sec_name"], w["sec_url"] = "주간 정리", "/weekly/"
+    for i, w in enumerate(weekly):
+        w["related"] = [x for x in weekly if x is not w][:2] + [r for r in guides if r["slug"] in ("timeline", "exemption-process")]
+        d = site / "weekly" / w["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(env.get_template("guide.html.j2").render(g=w, guides=guides, **ctx), encoding="utf-8")
+        out.append({"loc": w["url"], "pri": "0.6"})
+    (site / "weekly").mkdir(exist_ok=True)
+    (site / "weekly" / "index.html").write_text(env.get_template("weekly.html.j2").render(weekly=weekly, guides=guides, **ctx), encoding="utf-8")
+    out.append({"loc": "/weekly/", "pri": "0.7"})
+    ctx["weekly"] = weekly
+
     (site / "guide").mkdir(exist_ok=True)
     (site / "guide" / "index.html").write_text(env.get_template("guides.html.j2").render(guides=guides, **ctx), encoding="utf-8")
     out.append({"loc": "/guide/", "pri": "0.8"})

@@ -475,7 +475,7 @@
       <p class="sec-sub">국내외 기사를 매일 아침 자동으로 모읍니다. <b class="keymark">주요</b> 표시는 심사 · 승인 · 표결 · 리콜처럼 판단에 영향을 주는 기사입니다.</p>
     </div>
     <div class="ntabs" role="tablist" aria-label="뉴스 분류">
-      <button role="tab" class="is-on" data-r="all">전체 <small>{{ news|length }}</small></button>
+      <button role="tab" class="is-on" data-r="all">전체 <small>{{ news[:40]|length }}</small></button>
       <button role="tab" data-r="key">주요만</button>
       <button role="tab" data-r="KR">국내</button>
       <button role="tab" data-r="EU">유럽</button>
@@ -483,7 +483,7 @@
       <button role="tab" data-r="US">미국 · 기타</button>
     </div>
     <ul class="nlist" id="nlist">
-      {% for n in news[:80] %}
+      {% for n in news[:40] %}
       <li class="ni{{ ' hidden-more' if loop.index > 20 else '' }}" data-r="{{ n.region }}" data-key="{{ 'y' if n.key else 'n' }}" data-at="{{ n.at }}">
         <time>{{ n.md }}</time>
         <a href="{{ n.u }}" target="_blank" rel="noopener nofollow">{% if n.key %}<b class="keymark">주요</b>{% endif %}<span class="nt">{{ n.t }}</span></a>
@@ -522,6 +522,7 @@
       <h2>처음 보는 분을 위한 배경 설명</h2>
       <p class="sec-sub">왜 막혀 있는지, 어떤 절차가 남았는지, 내 차는 해당되는지 — 매일 바뀌는 소식을 이해하는 데 필요한 배경을 정리했습니다.</p>
     </div>
+    {% if weekly %}<a class="wk-latest" href="{{ weekly[0].url }}"><span class="g-cat sm">주간 정리</span><b>{{ weekly[0].h1 }}</b><span class="g-desc">{{ weekly[0].desc }}</span></a>{% endif %}
     <ul class="g-list">
     {% for r in guides if r.slug != 'faq' %}
       <li><a href="{{ r.url }}"><span class="g-cat sm">{{ r.cat }}</span><b>{{ r.title }}</b><span class="g-desc">{{ r.desc }}</span></a></li>
@@ -604,7 +605,7 @@
       </div>
     </div>
     <p class="ft-note">공개 보도와 공공 자료를 바탕으로 매일 정리하는 비공식 트래커입니다. 테슬라, 국토교통부, 한국교통안전공단과 관련이 없으며, 예상 시점과 확률은 공식 발표가 아닌 추정입니다. 구매 · 투자 판단의 근거로 쓰지 마세요.</p>
-    <p class="ft-links"><a href="/about/">소개</a><a href="/guide/">가이드</a><a href="/guide/faq/">자주 묻는 질문</a><a href="/guide/how-we-estimate/">예상 계산 방법</a><a href="/brief/">날짜별 브리핑</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></p>
+    <p class="ft-links"><a href="/about/">소개</a><a href="/guide/">가이드</a><a href="/weekly/">주간 정리</a><a href="/guide/timeline/">연표</a><a href="/guide/glossary/">용어 사전</a><a href="/guide/faq/">자주 묻는 질문</a><a href="/guide/how-we-estimate/">예상 계산 방법</a><a href="/brief/">날짜별 브리핑</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a></p>
     <p class="ft-contact">문의 · 협의 <a href="mailto:help@teslawhen.com">help@teslawhen.com</a> <span class="ft-sep">·</span> <a href="/privacy/">개인정보처리방침</a></p>
     <details class="ft-src">
       <summary>자료 출처 {{ sources|length }}건 펼치기</summary>

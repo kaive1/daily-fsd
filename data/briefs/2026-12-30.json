@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-30",
+ "fresh": true,
+ "title": "오스트리아 \"EU 승인이 나와도 자국 규정상 아직 사용 불가\"(29일) · 국내 특례 심사는 새 공식 발표 없음",
+ "body": "오스트리아 교통부가 29일 안내를 갱신해, EU 승인이 나오면 테슬라 감독형 FSD(유럽 명칭 TAD)를 단 차를 등록할 수는 있지만 도로에서 쓰려면 자국 자동운전 규정을 먼저 고쳐야 한다고 밝혔습니다. EU 결정이 곧바로 27개국 사용으로 이어지지는 않는다는 뜻이며, 안전성 판단을 뒤집은 것은 아니고 오스트리아는 15일 표결에서도 찬성했다고 밝힌 나라입니다. 국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출은 확인되지 않아 예상 시점은 유지합니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "오스트리아 혁신 · 교통 · 인프라부",
+   "u": "https://infothek.bmimi.gv.at/neue-rechtliche-entwicklungen-bei-fahrerassistenzsystemen/",
+   "d": "2026-12-29"
+  },
+  {
+   "pub": "EV",
+   "u": "https://eletric-vehicles.com/tesla/tesla-fsd-not-allowed-on-austrian-roads-despite-eu-approval-due-in-january/",
+   "d": "2026-12-29"
+  },
+  {
+   "pub": "ev.guru",
+   "u": "https://ev.guru/de-at/magazin/tesla-assisted-driving-oesterreich-eu-abstimmung-automatfahrv/",
+   "d": "2026-12-29"
+  }
+ ],
+ "log": [
+  "오스트리아 교통부가 29일 EU 승인 뒤에도 자국 규정을 고치기 전에는 도로에서 쓸 수 없다고 안내한 것을 해외 경로 · 쟁점 · 일정 · 국가별 현황에 반영했습니다. 안전성 판단이나 EU 결정 일정이 바뀐 것은 아니어서 분포는 그대로입니다.",
+  "사우디 교통물류부의 시험 운행 시작 발표(28일)를 국가별 현황에 새로 넣고, 네덜란드 당국이 생산 공장에 따른 안전성 차이가 없다고 봤다는 국내 보도(28일)를 쟁점에 더했습니다.",
+  "국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출은 확인되지 않았습니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 교통안전공단 자동차안전연구원이 특례 절차에 따라 기술검토를 하고 있습니다. 23일 국회 정책토론회에서 연구원 연구위원은 7일 자료에도 미비한 부분이 있어 추가 보완을 요청했고, 10명 규모 TF를 꾸려 검토 중이라고 밝혔습니다. 자료가 갖춰지면 시험장 평가와 실도로 주행시험을 함께 하겠다고 했지만 일정은 밝히지 않았고, 18일 첫 기술검토 회의에서도 실차 확인은 없었습니다. 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "실차 검증 · 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "테슬라 추가 보완자료 제출 · 공단 판단",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2027-01-01",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "2027.01.01 (금)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "중국 레벨2 주행보조 강제 국가표준 시행 예정",
+   "short": "중국 L2 기준",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "w": "2027년 1월",
+   "when": "2027년 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "EU 집행위 이행결정 채택 · 공표",
+   "short": null,
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-03-31",
+   "w": "2027년 1분기",
+   "when": "2027년 1분기",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "특례 심의 착수",
+   "short": null,
+   "path": "A",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "BYD Launches Free Tesla FSD-Like City Navigation for 3 Million Cars",
+   "u": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9TTUFnQS1kRkpKLWhLX21ndVRhTFU4UVp1VGwtVW1xRktLYlhCVVhGNjk0MW9zdHFoVVZVLTBJRi1teXRvR3Y2dkoweEdMT3BLUzJxNVhMTEdaN0hDSU5GdWlLYjFRalpFMGFLa0ZiQnBDNDJBSURWXw?oc=5",
+   "src": "Drive Tesla Canada",
+   "key": false,
+   "rl": "해외",
+   "region": "GL",
+   "hm": "01:12"
+  }
+ ],
+ "news_n": 1
+}

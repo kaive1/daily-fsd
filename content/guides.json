@@ -115,7 +115,8 @@
    "miit_gb",
    "lowcarb_1207",
    "electrek_cn",
-   "teslanorth_jp_1225"
+   "teslanorth_jp_1225",
+   "cs_gb_1230"
   ],
   "ext": [
    {
@@ -153,7 +154,9 @@
    "alltomelbil_1228",
    "carup_1228",
    "bmimi_1229",
-   "eev_at_1229"
+   "eev_at_1229",
+   "bmimi_vo",
+   "evguru_at_1229"
   ],
   "ext": []
  },
@@ -196,7 +199,9 @@
    "mtn_0710",
    "sedaily_1217",
    "bmimi_1229",
-   "eev_sa_1229"
+   "eev_sa_1229",
+   "cs_gb_1230",
+   "nata_sea_1230"
   ],
   "ext": []
  },

@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-31",
+ "fresh": true,
+ "title": "중국, 레벨2 주행보조 강제 기준 내일(1월 1일) 시행(30일 발표) · 국내 특례 심사는 새 공식 발표 없음",
+ "body": "중국 시장감독총국이 30일, 운전자가 계속 감독하는 레벨2 주행보조의 첫 강제 국가표준을 1월 1일부터 시행한다고 다시 알렸습니다. 운전자 상태 감시와 주행 데이터 기록 등을 요구하는 기준으로, 중국 안의 규정이라 국내 심사에 직접 효력은 없습니다. 테슬라는 30일 말레이시아 · 태국에서 감독형 FSD V14를 '곧 출시'한다고 예고했지만 당국 승인 여부와 날짜는 밝히지 않았습니다. 국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출은 확인되지 않아 예상 시점은 유지합니다.",
+ "move": "same",
+ "srcs": [
+  {
+   "pub": "중국증권보",
+   "u": "https://www.cs.com.cn/ssgs/cj2020/2026/12/30/detail_2026123010062992.html",
+   "d": "2026-12-30"
+  },
+  {
+   "pub": "Not a Tesla App",
+   "u": "https://www.notateslaapp.com/news/5275/tesla-fsd-approved-in-3-new-countries-in-asia-middle-east",
+   "d": "2026-12-30"
+  },
+  {
+   "pub": "Tesla North",
+   "u": "https://teslanorth.com/2026/12/30/tesla-fsd-thailand-malaysia-coming-soon/",
+   "d": "2026-12-30"
+  }
+ ],
+ "log": [
+  "중국 시장감독총국이 30일 레벨2 주행보조 강제 국가표준의 1월 1일 시행을 다시 알린 것을 일정 · 국가별 현황에 반영했습니다. 중국 안의 규정이라 분포는 그대로입니다.",
+  "테슬라의 말레이시아 · 태국 감독형 FSD '곧 출시' 예고(30일, 당국 승인 여부 미공개)와 오스트리아 규정 개정 초안의 의견수렴 마감일(1월 8일)을 새로 넣고, 미국의 문손잡이 조사 확대(28일, FSD와 별개)를 미국 현황에 더했습니다.",
+  "국토부 · 교통안전공단의 새 공식 발표나 테슬라의 추가 보완자료 제출은 확인되지 않았습니다."
+ ],
+ "status": {
+  "label": "국토부 특례 심사 진행 중",
+  "stage": "교통안전공단 기술검토",
+  "detail": "12월 7일 보완자료 재제출 이후, 교통안전공단 자동차안전연구원이 특례 절차에 따라 기술검토를 하고 있습니다. 23일 국회 정책토론회에서 연구원 연구위원은 7일 자료에도 미비한 부분이 있어 추가 보완을 요청했고, 10명 규모 TF를 꾸려 검토 중이라고 밝혔습니다. 자료가 갖춰지면 시험장 평가와 실도로 주행시험을 함께 하겠다고 했지만 일정은 밝히지 않았고, 18일 첫 기술검토 회의에서도 실차 확인은 없었습니다. 아직 승인·불허 어느 쪽도 결정되지 않았습니다."
+ },
+ "anchors": {
+  "applied": "2026-10-22",
+  "returned": "2026-11-20",
+  "resubmitted": "2026-12-07"
+ },
+ "fleet": 183407,
+ "stages": [
+  {
+   "t": "특례 신청",
+   "s": "done"
+  },
+  {
+   "t": "서류 보완 요구",
+   "s": "done"
+  },
+  {
+   "t": "보완자료 재제출",
+   "s": "done"
+  },
+  {
+   "t": "공단 기술검토",
+   "s": "now"
+  },
+  {
+   "t": "실차 검증 · 심의",
+   "s": "next"
+  },
+  {
+   "t": "국토부 결정",
+   "s": "next"
+  },
+  {
+   "t": "국내 배포",
+   "s": "next"
+  }
+ ],
+ "est": {
+  "head": "2027년 3분기",
+  "hp": 32,
+  "in2027": 80,
+  "buckets": [
+   {
+    "l": "2027년 1분기",
+    "p": 7,
+    "k": "2027Q1"
+   },
+   {
+    "l": "2027년 2분기",
+    "p": 21,
+    "k": "2027Q2"
+   },
+   {
+    "l": "2027년 3분기",
+    "p": 32,
+    "k": "2027Q3"
+   },
+   {
+    "l": "2027년 4분기",
+    "p": 20,
+    "k": "2027Q4"
+   },
+   {
+    "l": "2028년 상반기",
+    "p": 10,
+    "k": "2028H1"
+   },
+   {
+    "l": "2028년 하반기 이후",
+    "p": 10,
+    "k": "2028H2+"
+   }
+  ],
+  "headline": "2027Q3"
+ },
+ "upcoming": [
+  {
+   "d": null,
+   "from": "2026-12-21",
+   "to": "2027-01-31",
+   "w": "12월 하순 ~ 1월",
+   "when": "12월 하순 ~ 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "테슬라 추가 보완자료 제출 · 공단 판단",
+   "short": null,
+   "path": "A",
+   "hl": null
+  },
+  {
+   "d": "2027-01-01",
+   "from": null,
+   "to": null,
+   "w": null,
+   "when": "2027.01.01 (금)",
+   "kind": "planned",
+   "kind_label": "예정",
+   "t": "중국 레벨2 주행보조 강제 국가표준 시행 예정",
+   "short": "중국 L2 기준",
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-01-31",
+   "w": "2027년 1월",
+   "when": "2027년 1월",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "EU 집행위 이행결정 채택 · 공표",
+   "short": null,
+   "path": "C",
+   "hl": null
+  },
+  {
+   "d": null,
+   "from": "2027-01-01",
+   "to": "2027-03-31",
+   "w": "2027년 1분기",
+   "when": "2027년 1분기",
+   "kind": "est",
+   "kind_label": "전망",
+   "t": "특례 심의 착수",
+   "short": null,
+   "path": "A",
+   "hl": null
+  }
+ ],
+ "news": [
+  {
+   "t": "Tesla FSD in Austria: Why You Still Can’t Use It",
+   "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZWhWRVBUWkp0OGJJV2RlQUhXdjl2SGR4a2RhUE8xQ0RPcEFjXzFobTk5V3BrTTk0elRJaFdaMnEwTVdmamdGU0N5YXlfWHl5RlM4enJmS1Vjd0pseW9CeDYyVm9acFRiZXFiVHRacWduX1dHWlFfcGxxWEYxT1lmRWRWZ2VZYlBON2RpVHZSZkVHTlU?oc=5",
+   "src": "Tesla North",
+   "key": false,
+   "rl": "해외",
+   "region": "GL",
+   "hm": "00:13"
+  },
+  {
+   "t": "포드 CEO에 한 방 먹은 테슬라 일론 머스크...FSD 버튼 타이밍은 5월",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YMXE5N3hwVFJ5OE5qWUdNS3M5OG0wOTBrVzFnZURhM2wyZGxMTmtHZlc4UW1fby1fQUJuN200dnF1OS1BUDdvbDRoUXZGajFxYWV1Y1R5Y3dla1pNeHc?oc=5",
+   "src": "다나와 자동차",
+   "key": false,
+   "rl": "국내",
+   "region": "KR",
+   "hm": "00:35"
+  },
+  {
+   "t": "현대차 위해 테슬라 FSD 막자? 한미 술렁이는 박용진 발언",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pTTFvQVlEZ1MyUlN2Wi1PYms1Z251eWpHZlB3QkQ2QXVMWElnX0JrVzNaYTFneVZwVExmMUE5Zy1CTDFfREt0ZG1FYzNRX0JHcGFJREtR?oc=5",
+   "src": "중앙일보",
+   "key": false,
+   "rl": "국내",
+   "region": "KR",
+   "hm": "05:00"
+  }
+ ],
+ "news_n": 3
+}
